@@ -1,0 +1,22 @@
+# 環境設定與機密
+.env
+.env.*
+!.env.example
+# Ingest Service 的 Token 雜湊清單
+ingest/secrets/
+
+# 相依套件、快取與建置產物
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+
+# E2E 截圖與腳本產出
+scripts/out/
+scripts/out-*/
+
+# 資料庫備份與映像備份（可能含真實資料；僅排除版控，本機檔案須保留）
+*.dump
+*.tar

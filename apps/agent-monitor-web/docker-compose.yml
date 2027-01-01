@@ -1,0 +1,83 @@
+# AgentMonitorWeb 部署：前端（nginx）＋後端（FastAPI）＋PostgreSQL 17。
+# 用法：複製 .env.example 為 .env 並填值 → docker compose up -d --build
+# 資料庫僅在資料卷為空時初始化一次（schema、資料表、示範資料）；重新初始化請 docker compose down -v。
+name: agent-monitor-web
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agent_monitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?請在 .env 設定 POSTGRES_PASSWORD}
+      AMW_DB_USER: ${AMW_DB_USER:-amw_app}
+      AMW_DB_PASSWORD: ${AMW_DB_PASSWORD:?請在 .env 設定 AMW_DB_PASSWORD}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      TZ: Asia/Taipei
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    volumes:
+      - amw-pgdata:/var/lib/postgresql/data
+      - ./db/initdb:/docker-entrypoint-initdb.d:ro
+      # AgentMonitor 的 migration 為唯一來源，直接唯讀掛載，不複製
+      - ../agent-monitor/src/main/db/migrations:/migrations/agent-monitor:ro
+      - ./backend/migrations:/migrations/web:ro
+      - ./db/seed-demo-data.sql:/migrations/seed-demo-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agent_monitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AMW_DB_HOST: db
+      AMW_DB_PORT: "5432"
+      AMW_DB_NAME: agent_monitor
+      AMW_DB_USER: ${AMW_DB_USER:-amw_app}
+      AMW_DB_PASSWORD: ${AMW_DB_PASSWORD:?請在 .env 設定 AMW_DB_PASSWORD}
+      AMW_SECRET_KEY: ${AMW_SECRET_KEY:?請在 .env 設定 AMW_SECRET_KEY}
+      AMW_DEFAULT_TIMEZONE: Asia/Taipei
+      AMW_COOKIE_SECURE: ${AMW_COOKIE_SECURE:-false}
+      COACH_LLM_KEY: ${COACH_LLM_KEY:-}
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-9090}:80"
+
+  # AgentInsight 上報接收端（獨立服務）。以 profile 啟用：docker compose --profile ingest up -d --build
+  # 啟用前須先以資料庫管理者執行 ingest/sql/create_ingest_role.sql，並以 ingest/issue_token.py 配發 Token。
+  # 只綁 127.0.0.1；對外必須經 HTTPS 反向代理。
+  ingest:
+    profiles: ["ingest"]
+    build: ./ingest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AMW_INGEST_DB_HOST: db
+      AMW_INGEST_DB_PORT: "5432"
+      AMW_INGEST_DB_NAME: agent_monitor
+      AMW_INGEST_DB_USER: amw_ingest
+      AMW_INGEST_DB_PASSWORD: ${AMW_INGEST_DB_PASSWORD:-}
+    volumes:
+      - ./ingest/secrets:/run/ingest:ro
+    ports:
+      - "127.0.0.1:${INGEST_PORT:-9091}:8001"
+
+volumes:
+  amw-pgdata:
