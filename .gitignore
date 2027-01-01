@@ -1,23 +1,44 @@
 *.js.map
 lib/policies/policyDto.*
 
-# agent
-# .agent
-# .claude
-# .agents
-# .xyber
+# 機密與憑證
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+docs/guides/API_KEY.md
+
+# AI Agent 個人設定與執行期資料（共用的 skills 與設定仍納入版控）
+**/.claude/settings.local.json
+**/.agents/settings.local.json
+**/.claude/*.lock
+.xyber/sessions/
+.xyber/logs/
+.xyber/activity-logs/
+.xyber/checkpoints/
 
 # runtime
-# .my-prompts
-.runtime
+.runtime/
 
-# apps
+# 相依套件與建置產物
+node_modules/
+dist/
+target/
+__pycache__/
+*.py[cod]
+.venv/
 
-# temp
-tmp
+# 本機資料庫與紀錄
+*.db
+*.db-shm
+*.db-wal
+*.log
 
-# cache
-.cache
-
-# docs
-docs/guides/API_KEY.md
+# 暫存、快取與作業系統檔案
+tmp/
+.cache/
+Thumbs.db
+.DS_Store

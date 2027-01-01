@@ -1,0 +1,307 @@
+/* 黑白灰風格，依 docs/design/XyberInsignt-Desktop-Agent.png：深色側欄、淺灰底、白卡片、深灰主色。
+   彩色只用於狀態（成功、警告、錯誤）與 Agent 識別（logo、用量長條）。深色模式沿用系統 prefers-color-scheme（App 內無手動切換）。 */
+:root {
+  --accent: #262626;
+  --accent-text: #171717;
+  --accent-soft: rgba(23, 23, 23, 0.06);
+  --accent-ring: rgba(23, 23, 23, 0.25);
+  --accent-hover: #000000;
+  --on-accent: #ffffff;
+  --success: #22a352;
+
+  /* 圖表灰階 */
+  --chart: #a3a3a3;
+  --series-1: #262626;
+  --series-2: #6b6b6b;
+  --series-3: #9e9e9e;
+  --series-4: #cccccc;
+
+  --bg: #f4f4f5;
+  --panel: #ffffff;
+  --text: #1f1f1f;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --hover: #f0f0f1;
+  --input-bg: #ffffff;
+  --input-border: #d9d9d9;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --radius: 8px;
+
+  --warn-bg: #fdf3dc;
+  --warn-text: #7a5005;
+  --error-bg: #fbe4df;
+  --error-text: #a3321f;
+  --ok-bg: #e3f4e8;
+  --mark-bg: #d4d4d4;
+  --mark-text: #171717;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #e5e5e5;
+    --accent-text: #fafafa;
+    --accent-soft: rgba(255, 255, 255, 0.09);
+    --accent-ring: rgba(255, 255, 255, 0.35);
+    --accent-hover: #ffffff;
+    --on-accent: #171717;
+
+    --chart: #737373;
+    --series-1: #f0f0f0;
+    --series-2: #b3b3b3;
+    --series-3: #808080;
+    --series-4: #525252;
+
+    --bg: #171717;
+    --panel: #222222;
+    --text: #e5e5e5;
+    --muted: #a3a3a3;
+    --border: #363636;
+    --hover: #2e2e2e;
+    --input-bg: #222222;
+    --input-border: #404040;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+    --warn-bg: rgba(245, 184, 73, 0.16);
+    --warn-text: #f5c870;
+    --error-bg: rgba(230, 83, 60, 0.18);
+    --error-text: #f4a193;
+    --ok-bg: rgba(34, 163, 82, 0.2);
+    --mark-bg: #5c5c5c;
+    --mark-text: #ffffff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', 'Microsoft JhengHei UI', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: var(--accent-text); }
+
+/* 版面與側欄 */
+.layout { display: flex; height: 100vh; }
+.sidebar {
+  --panel: #2e2e2e;
+  --text: #ffffff;
+  --muted: #b8b8b8;
+  --border: #383838;
+  --hover: #2c2c2c;
+  --accent-soft: #383838;
+  --accent-text: #ffffff;
+  --accent-ring: rgba(255, 255, 255, 0.35);
+  width: 216px;
+  background: #1f1f1f;
+  color: var(--text);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding-inline-end: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.collapse-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.collapse-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
+.collapse-btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--accent-ring); }
+
+.nav-icon { flex: none; }
+.nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 縮合：只留切換鈕與導覽 icon（完整名稱見 title 提示） */
+.sidebar { transition: width 0.18s ease; overflow: hidden; }
+.sidebar.collapsed { width: 64px; }
+.sidebar.collapsed .brand-row { flex-direction: column; justify-content: center; padding: 0; }
+.sidebar.collapsed .brand { display: none; }
+.sidebar.collapsed nav a { justify-content: center; padding: 10px 0; }
+.sidebar.collapsed .nav-label { display: none; }
+.brand-icon { flex: none; width: 26px; height: 26px; }
+.sidebar nav { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 12px 0; }
+.sidebar nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar nav a:hover { background: var(--hover); color: var(--text); }
+.sidebar nav a.router-link-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.sidebar nav a.router-link-active::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--text);
+}
+.content { flex: 1; overflow: auto; padding: 24px; }
+.page-title { margin: 0 0 16px; font-size: 26px; font-weight: 700; }
+
+/* 卡片：細邊框、輕陰影 */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 16px 20px;
+}
+.card > h3 {
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.muted { color: var(--muted); }
+
+/* 橫幅與訊息 */
+.banner { padding: 10px 14px; border-radius: var(--radius); margin-bottom: 16px; font-size: 13px; }
+.banner.warn { background: var(--warn-bg); color: var(--warn-text); }
+.banner.error { background: var(--error-bg); color: var(--error-text); }
+.banner.info { background: var(--accent-soft); }
+
+.msg.ok, .msg.error { margin: 8px 0; padding: 8px 12px; border-radius: var(--radius); font-size: 13px; }
+.msg.ok { background: var(--ok-bg); }
+.msg.error { background: var(--error-bg); color: var(--error-text); }
+
+/* 按鈕與表單 */
+.btn {
+  margin-left: 12px;
+  padding: 5px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-text); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); margin-left: 0; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible, select:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--accent-ring); }
+input, select {
+  padding: 5px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+input { accent-color: var(--accent); }
+input:focus, select:focus { border-color: var(--accent); }
+
+/* 標籤 */
+.tag { padding: 0 6px; border-radius: 4px; font-size: 11px; background: var(--hover); }
+.tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+/* 表格 */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.table thead th { background: var(--hover); color: var(--muted); font-weight: 600; font-size: 12px; }
+.table tbody tr:hover { background: var(--hover); }
+.table .r { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- 多 Agent：來源代表色，取自各 logo（顏色只是輔助，畫面上一律同時顯示名稱） ---- */
+:root {
+  --src-claude: #d97757;
+  --src-codex: #3941ff;
+  --src-gemini: #3186ff;
+  --src-antigravity: #00b95c;
+  --src-copilot: #1f2328;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --src-codex: #8f86ff;
+    --src-copilot: #e6edf3;
+  }
+}
+.topbar { margin-bottom: 14px; }
+
+/* ---- 左下角「使用者」選單與基本資料 ---- */
+.user { position: relative; padding: 0 10px 4px; }
+.user-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px;
+  border: 0; border-radius: var(--radius); background: transparent; color: var(--muted);
+  font: inherit; cursor: pointer; text-align: left; transition: background 0.15s, color 0.15s;
+}
+.user-btn:hover { background: var(--hover); color: var(--text); }
+.user-btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--accent-ring); }
+.user-menu {
+  position: absolute; inset-inline: 10px; bottom: 100%; margin: 0 0 4px; padding: 4px; list-style: none;
+  background: var(--panel); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(10, 10, 10, 0.18); z-index: 20;
+}
+.menu-item { display: block; width: 100%; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.menu-item:hover { background: var(--accent-soft); color: var(--accent-text); }
+.sidebar.collapsed .user { padding-inline: 6px; }
+.sidebar.collapsed .user-btn { justify-content: center; padding: 10px 0; }
+.sidebar.collapsed .user-menu { inset-inline: 4px auto; min-width: 120px; }
+.modal-backdrop { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(10, 10, 10, 0.45); z-index: 50; }
+.modal { width: min(420px, 92vw); }
+.modal .kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; margin: 0 0 12px; }
+.modal .kv dt { font-weight: 600; color: var(--muted); }
+.modal .kv dd { margin: 0; word-break: break-all; }
+.modal .actions { display: flex; justify-content: flex-end; gap: 8px; }
+.unlock-input { width: 100%; box-sizing: border-box; margin: 4px 0 8px; }
+.modal .small { font-size: 12px; }
+
+/* 回到頁面頂端按鈕：右側內容往下捲動就顯示 */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.2);
+  cursor: pointer;
+  z-index: 50;
+}
+.back-to-top:hover { background: var(--accent-hover); }

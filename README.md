@@ -12,7 +12,7 @@
 
 ## 目前 Repo 狀態
 
-> 本 Repo 目前只有**文件與 AI Agent 工作設定**，**尚未包含應用程式原始碼**。`AGENTS.md` 與部分 `docs/` 文件引用的 `apps/` 目錄目前不存在，相關連結無法開啟，下列指令與建置步驟也需待原始碼納入後才能執行。
+> 本 Repo 目前的應用程式原始碼只有 [apps/agent-insight/](apps/agent-insight/)（開發與啟動方式見其 [README.md](apps/agent-insight/README.md)）。`AGENTS.md` 與部分 `docs/` 文件引用的 `apps/agent-monitor`、`apps/agent-monitor-web`、`apps/ynex` 不在本 Repo，相關連結無法開啟。
 
 ## 應用程式組成
 
