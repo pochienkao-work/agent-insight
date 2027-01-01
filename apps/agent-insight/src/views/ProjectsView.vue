@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import type { ProjectStat, RangeKey, TokenStats } from '../shared/stats'
 import { errorMessage, unwrap } from '../result'
+import { sourceColor } from '../charts'
 import { agentArgs, agentFilter } from '../agent-filter'
 import RangeTabs from '../components/RangeTabs.vue'
 import ShareList, { type ShareItem } from '../components/ShareList.vue'
@@ -9,7 +10,7 @@ import SourceSplit from '../components/SourceSplit.vue'
 import SourceTag from '../components/SourceTag.vue'
 import StackBar from '../components/StackBar.vue'
 import { useReloadOnDbReady } from '../composables'
-import { fmtCompact, fmtCost, fmtDateTime, fmtInt, fmtPercent, projectName, sourceLabel } from '../format'
+import { fmtCompact, fmtDateTime, fmtInt, fmtPercent, projectName, sourceLabel } from '../format'
 
 const range = ref<RangeKey>('7d')
 const projects = ref<ProjectStat[]>([])
@@ -37,6 +38,7 @@ onMounted(load)
 watch([range, agentFilter], load)
 
 const grand = computed(() => tokens.value?.totals.total ?? 0)
+const byUsage = (rows: ProjectStat[]) => [...rows].sort((a, b) => b.total - a.total)
 // 同一專案可能被多個 Agent 使用：依專案合併成一項，底下列出各 Agent 的用量
 const projectItems = computed<ShareItem[]>(() => {
   const groups = new Map<string, ProjectStat[]>()
@@ -59,19 +61,24 @@ const projectItems = computed<ShareItem[]>(() => {
     title: k,
     ratio: grand.value ? total / grand.value : 0,
     value: fmt(total),
-    children: rows
-      .slice()
-      .sort((a, b) => b.total - a.total)
+    // 合併項的長條依各 Agent 的用量分段上色
+    segments: byUsage(rows).map((r) => ({
+      key: r.source,
+      ratio: total ? r.total / total : 0,
+      color: sourceColor(r.source),
+      title: `${sourceLabel(r.source)}: ${fmtCompact(r.total)}`
+    })),
+    children: byUsage(rows)
       .map((r) => ({
         key: r.source,
         name: sourceLabel(r.source),
         source: r.source,
+        color: sourceColor(r.source),
         ratio: total ? r.total / total : 0,
         value: r.costAvailable === false && r.total === 0 ? `${fmtInt(r.messages)} responses` : fmt(r.total)
       }))
   }))
 })
-const unpriced = computed(() => tokens.value?.totals.unpricedMessages ?? 0)
 const sources = computed(() => tokens.value?.bySource ?? [])
 /** 目前篩選下所有來源都沒有 token 紀錄（例如只看 Gemini） */
 const noTokens = computed(() => sources.value.length > 0 && sources.value.every((s) => !s.hasTokens))
@@ -90,20 +97,16 @@ const noTokenNames = computed(() => (tokens.value?.noTokenSources ?? []).map(sou
       <div v-if="loaded && !projects.length" class="banner info" data-testid="empty-hint">No usage in this period.</div>
 
       <div class="card block">
-        <h3>Token breakdown and cost ({{ range === 'today' ? 'Today' : range === 'all' ? 'All time' : range === '7d' ? 'Last 7 days' : 'Last 30 days' }})</h3>
+        <h3>Token breakdown ({{ range === 'today' ? 'Today' : range === 'all' ? 'All time' : range === '7d' ? 'Last 7 days' : 'Last 30 days' }})</h3>
         <StackBar v-if="!noTokens" :counts="tokens.totals" />
         <div class="totals">
-          <template v-if="noTokens">This agent's records have no token data; only counts and times are tracked. Tokens and cost show "—".</template>
+          <template v-if="noTokens">This agent's records have no token data; only counts and times are tracked. Tokens show "—".</template>
           <template v-else>
-            Total <strong>{{ fmtInt(tokens.totals.total) }}</strong> tokens　Est. cost <strong data-testid="total-cost">{{ fmtCost(tokens.totals) }}</strong>
-            <span class="muted"> (estimated from model prices)</span>
+            Total <strong>{{ fmtInt(tokens.totals.total) }}</strong> tokens
           </template>
         </div>
         <div v-if="!noTokens && noTokenNames.length" class="banner warn inline" data-testid="no-token-note">
-          No token data for {{ noTokenNames.join(', ') }}; their cost is not included (the total is incomplete).
-        </div>
-        <div v-if="unpriced > 0" class="banner warn inline" data-testid="unpriced-warning">
-          {{ unpriced }} responses use a model with no price set and are not included in the cost. Ask your administrator to set the price in AgentMonitorWeb.
+          No token data for {{ noTokenNames.join(', ') }}; the total is incomplete.
         </div>
       </div>
 
@@ -124,22 +127,18 @@ const noTokenNames = computed(() => (tokens.value?.noTokenSources ?? []).map(sou
             <thead>
               <tr>
                 <th>Project</th><th>Agent</th><th>Token breakdown</th><th class="r">Total tokens</th><th class="r">Input</th><th class="r">Output</th>
-                <th class="r">Cache</th><th class="r">Est. cost</th><th class="r">Responses</th><th class="r">Sessions</th><th>Last activity</th>
+                <th class="r">Cache</th><th class="r">Responses</th><th class="r">Sessions</th><th>Last activity</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="p in projects" :key="p.projectId">
                 <td :title="p.displayPath ?? p.folderKey">{{ projectName(p) }}</td>
                 <td><SourceTag v-if="p.source" :source="p.source" /></td>
-                <td><StackBar :counts="p" compact /></td>
+                <td><StackBar :counts="p" :source="p.source" compact /></td>
                 <td class="r">{{ p.costAvailable === false && p.total === 0 ? '—' : fmtCompact(p.total) }}</td>
                 <td class="r">{{ p.costAvailable === false && p.total === 0 ? '—' : fmtCompact(p.input) }}</td>
                 <td class="r">{{ p.costAvailable === false && p.total === 0 ? '—' : fmtCompact(p.output) }}</td>
                 <td class="r">{{ p.costAvailable === false && p.total === 0 ? '—' : fmtCompact(p.cacheCreation + p.cacheRead) }}</td>
-                <td class="r">
-                  {{ fmtCost(p) }}
-                  <span v-if="p.unpricedMessages" class="tag warn" :title="`${p.unpricedMessages} unpriced responses`">!</span>
-                </td>
                 <td class="r">{{ fmtInt(p.messages) }}</td>
                 <td class="r">{{ p.sessions }}</td>
                 <td>{{ fmtDateTime(p.lastTs) }}</td>
@@ -154,7 +153,7 @@ const noTokenNames = computed(() => (tokens.value?.noTokenSources ?? []).map(sou
         <div class="table-scroll">
         <table class="table" data-testid="model-table">
             <thead>
-              <tr><th>Model</th><th class="r">Total tokens</th><th class="r">Input</th><th class="r">Output</th><th class="r">Cache</th><th class="r">Est. cost</th><th class="r">Responses</th></tr>
+              <tr><th>Model</th><th class="r">Total tokens</th><th class="r">Input</th><th class="r">Output</th><th class="r">Cache</th><th class="r">Responses</th></tr>
             </thead>
             <tbody>
               <tr v-for="m in tokens.byModel" :key="m.model">
@@ -163,9 +162,6 @@ const noTokenNames = computed(() => (tokens.value?.noTokenSources ?? []).map(sou
                 <td class="r">{{ fmtCompact(m.input) }}</td>
                 <td class="r">{{ fmtCompact(m.output) }}</td>
                 <td class="r">{{ fmtCompact(m.cacheCreation + m.cacheRead) }}</td>
-                <td class="r">
-                  {{ m.unpricedMessages === m.messages ? 'No price set' : fmtCost(m) }}
-                </td>
                 <td class="r">{{ fmtInt(m.messages) }}</td>
               </tr>
             </tbody>

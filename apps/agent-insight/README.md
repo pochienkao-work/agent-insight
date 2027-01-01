@@ -23,11 +23,13 @@
 
 ```
 apps/agent-insight/
-├─ src/          # Vue 3 介面
-├─ src-tauri/    # Rust 主程序
-├─ tests/        # vitest
-├─ dev/          # 驗收腳本
-└─ docs/         # 架構文件
+├─ src/                   # Vue 3 介面（views、components、shared）
+├─ src-tauri/             # Rust 主程序（src、migrations、tests、examples）與打包設定
+├─ tests/                 # vitest
+├─ dev/                   # 驗收腳本、mock Ingest、與 AgentMonitor 對帳
+├─ docs/                  # 架構文件
+├─ start.bat / stop.bat   # 開發用一鍵啟動與停止
+└─ package.json           # 前端相依與指令
 ```
 
 ## 開發階段啟動步驟
@@ -35,6 +37,7 @@ apps/agent-insight/
 ### 一鍵啟動（模式 A）
 
 雙擊或在 `apps/agent-insight` 執行 `.\start.bat`：建置 debug 執行檔、產生假資料設定、啟動 mock Ingest 與 Agent Insight；`.\stop.bat` 停止兩者。管理者密碼為 `demo-password`。
+修改程式後執行 `.\start.bat update`：先停止執行中的 Agent Insight（含安裝版或其他目錄啟動者）與 mock Ingest，安裝相依套件、重新建置後啟動，確保看到目前目錄的最新結果（不會執行 `git pull`）。
 設定檔與資料放在 `%TEMP%\ai-config-mock.json`、`%TEMP%\ai-data-mock`，與下方手動步驟及模式 B 分開（mock 一律回覆成功，資料會被標記為已上報）。
 
 ### 0. 前置需求
@@ -445,3 +448,8 @@ $env:AGENT_INSIGHT_DATA_DIR = "$env:TEMP\ai-provision-demo\data"
 | 2026-12-31 | 0.1.0 | 解除安裝可清除本機資料；新增配發腳本與〈配發 config.json〉操作說明 |
 | 2027-01-01 | 0.1.0 | 新增〈首次啟動 Ingest Service〉（`first-start.ps1`） |
 | 2027-01-01 | 0.1.1 | 使用者介面與提示訊息改為英文；缺價提示改為請管理者在 AgentMonitorWeb 設定單價 |
+| 2027-01-01 | 0.1.1 | 同步目錄結構；介面目前不顯示費用，圖表依 Agent 上色（變更尚未提交） |
+
+## 最後同步時間
+
+2027-01-01 21:46

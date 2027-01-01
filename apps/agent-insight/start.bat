@@ -1,6 +1,7 @@
 @echo off
 chcp 65001 >nul
 rem Agent Insight 開發啟動（README 模式 A：本機 mock Ingest，不需 Docker）。停止請執行 stop.bat。
+rem 用法：start.bat [update]　update 會先停止執行中的 Agent Insight，安裝相依套件後重新建置再啟動
 setlocal
 cd /d "%~dp0"
 set "PATH=%USERPROFILE%\.cargo\bin;%PATH%"
@@ -9,9 +10,15 @@ rem 與模式 B 分開：mock 一律回覆成功，資料會被標記為已上�
 set "AGENT_INSIGHT_CONFIG=%TEMP%\ai-config-mock.json"
 set "AGENT_INSIGHT_DATA_DIR=%TEMP%\ai-data-mock"
 
+set "UPDATE="
+if /I "%~1"=="update" set "UPDATE=1"
+if not "%~1"=="" if not defined UPDATE (echo Usage: start.bat [update] & goto failed)
+if defined UPDATE call "%~dp0stop.bat"
+
 tasklist /FI "IMAGENAME eq agent-insight.exe" /NH 2>nul | "%SystemRoot%\System32\find.exe" /I "agent-insight.exe" >nul
 if not errorlevel 1 (
-  echo Agent Insight is already running. To restart it, run stop.bat first.
+  if defined UPDATE (echo Could not stop the running Agent Insight. Close it and try again. & goto failed)
+  echo Agent Insight is already running. To rebuild and restart it, run: start.bat update
   exit /b 0
 )
 where node >nul 2>nul || (echo node not found. Please install Node.js first. & goto failed)
@@ -19,7 +26,8 @@ where pnpm >nul 2>nul || (echo pnpm not found. & goto failed)
 where cargo >nul 2>nul || (echo cargo not found. Please install Rust first. & goto failed)
 where python >nul 2>nul || (echo python not found. & goto failed)
 
-if not exist "node_modules" call pnpm install
+if not exist "node_modules" set "UPDATE=1"
+if defined UPDATE call pnpm install
 if errorlevel 1 goto failed
 rem 每次都建置（增量建置很快）：cargo test 會留下沒有內嵌畫面的 debug 執行檔
 echo Building... the first build takes a few minutes.

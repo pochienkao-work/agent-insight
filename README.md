@@ -12,18 +12,15 @@
 
 ## 目前 Repo 狀態
 
-> 本 Repo 目前的應用程式原始碼只有 [apps/agent-insight/](apps/agent-insight/)（開發與啟動方式見其 [README.md](apps/agent-insight/README.md)）。`AGENTS.md` 與部分 `docs/` 文件引用的 `apps/agent-monitor`、`apps/agent-monitor-web`、`apps/ynex` 不在本 Repo，相關連結無法開啟。
+> 本 Repo 包含 AgentInsight、AgentMonitor、AgentMonitorWeb 三個應用程式的原始碼。`AGENTS.md` 提及的 `apps/ynex`（Web 樣式範例）不在本 Repo。
 
 ## 應用程式組成
 
-下表依 [AGENTS.md](AGENTS.md) 與部署文件整理：
-
-| 名稱 | 預定路徑 | 說明 | 技術 |
-|------|----------|------|------|
-| AgentMonitor | `apps/agent-monitor` | Windows 常駐程式，採集 AI Agent 使用與行為資料 | Electron |
-| AgentMonitorWeb | `apps/agent-monitor-web` | 彙整所有使用者的使用情況，承載 Coaching 分析、Dashboard 與報告 | Vue 3 + Vite、FastAPI、PostgreSQL |
-| AgentInsight | `apps/agent-insight` | 以 Rust 重寫的桌面監控程式，本機儲存並上報 Ingest Service；開發版完成、尚未上線 | Rust（Tauri）、SQLite |
-| Ynex | `apps/ynex` | Web 樣式範例 | — |
+| 名稱 | 路徑 | 版本 | 說明 | 技術 |
+|------|------|------|------|------|
+| AgentMonitor | [apps/agent-monitor](apps/agent-monitor/README.md) | 0.2.4 | Windows 常駐程式，採集 AI Agent 使用與行為資料 | Electron、Vue 3、PostgreSQL |
+| AgentMonitorWeb | [apps/agent-monitor-web](apps/agent-monitor-web/README.md) | 0.1.0（frontend） | 彙整所有使用者的使用情況，承載 Coaching 分析、Dashboard 與報告 | Vue 3 + Vite、FastAPI、PostgreSQL |
+| AgentInsight | [apps/agent-insight](apps/agent-insight/README.md) | 0.1.1 | 以 Rust 重寫的桌面監控程式，本機儲存並上報 Ingest Service；開發版，尚未上線 | Rust（Tauri）、Vue、SQLite |
 
 ## 目錄結構
 
@@ -38,6 +35,43 @@
 | [docs/summary/](docs/summary/) | 方法論摘要 |
 | [docs/decks/](docs/decks/) | 簡報與講稿 |
 | [docs/design/](docs/design/) | 設計圖 |
+| `.agent/`、`.agents/`、`.claude/`、`.xyber/` | 各 AI Agent 工具的設定與共用 SKILL |
+
+## 已建置 SKILL 一覽
+
+共 29 項，內容以 [.claude/skills/](.claude/skills/) 為例（`.agent`、`.agents`、`.xyber` 下相同）。
+
+| SKILL | 用途 |
+|-------|------|
+| `ag-12factors` | 依 12-factor-agents 原則檢查 Agent App |
+| `ag-architect` | LLM Agent 架構與多 Agent 編排 |
+| `ag-planer` | 對話審計、決策軌跡與知識萃取 |
+| `app-creator` | 在 `apps/` 建立新 App 與其說明文件 |
+| `app-fork` | 複製 App 成獨立新版本並改名 |
+| `brainstorm` | 發想並收斂出具體開發目標 |
+| `cloud-developer` | 實作雲端與外部服務整合 |
+| `cloud-expert` | 雲端平台架構 |
+| `code-reviewer` | 獨立程式碼審查 |
+| `copywriter` | 品牌定位與行銷文案 |
+| `corp-cxo` | 以企業經營者與用戶觀點批判系統 |
+| `debugger` | 除錯：找根因、修復、驗證與報告 |
+| `dev-pilot` | 開發計畫的規劃與執行 |
+| `griller` | 反覆提問釐清模糊需求 |
+| `llm-developer` | 實作 LLM 功能 |
+| `llm-expert` | LLM 架構與製造業營運知識 |
+| `medical-sw-expert` | 醫療軟體法規與臨床流程 |
+| `my-openspec-expert` | OpenSpec 變更管理流程 |
+| `plan-pilot` | 企業工作流程與工作計畫書 |
+| `ppt-generator` | 產生圖片式 PPT／PPTX 簡報 |
+| `qc-qa` | 軟體品質管控與驗收 |
+| `refactor` | 行為等價的程式碼重構 |
+| `repo-update` | 同步 Repo 現況文件與 Release Notes |
+| `req-analyst` | 需求分析與規格書 |
+| `spec-reverse` | 由原始碼反推規格文件 |
+| `sw-developer` | 實作與修改正式程式碼 |
+| `sw-expert` | 全端軟體架構與開發 |
+| `sw-prod-expert` | 企業軟體產品規劃 |
+| `sw-proj-expert` | 軟體專案管理與計畫書 |
 
 ## 從哪裡開始讀
 
@@ -50,6 +84,11 @@
 | 資料庫建置 | [README_DB.md](docs/guides/README_DB.md) |
 | 建置與部署 | [README_DEPLOY.md](docs/guides/README_DEPLOY.md) |
 | AgentInsight 上線合規 | [檢核清單](docs/guides/agent-insight-rollout-checklist.md)、[簽核說明](docs/guides/agent-insight-signoff.md)、[告知暨同意書](docs/guides/agent-insight-user-notice.md) |
+
+## 相關文件
+
+- [AGENTS.md](AGENTS.md)：AI Agent 工作規範
+- [.runtime/repo-update/repo-update.md](.runtime/repo-update/repo-update.md)：Repo 現況差異紀錄（本機檔案，不納入版控）
 
 ## 使用限制與資料保護
 
@@ -64,3 +103,8 @@
 | 日期 | 摘要 |
 |------|------|
 | 2027-01-01 | 建立 Repo 基本資訊 |
+| 2027-01-01 | 依現況修正應用程式清單（三個 App 皆在本 Repo），新增 SKILL 一覽與相關文件 |
+
+## 最後同步時間
+
+2027-01-01 21:43

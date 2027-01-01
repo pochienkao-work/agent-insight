@@ -6,7 +6,7 @@ import TodayView from '../src/views/TodayView.vue'
 const tokens = { input: 100, output: 50, cacheCreation: 0, cacheRead: 0, total: 150, messages: 1, costUsd: 0, unpricedMessages: 1, costAvailable: false, costIncomplete: true }
 
 describe('今日總覽', () => {
-  it('缺單價時費用顯示「—」而不是 $0', async () => {
+  it('費用卡片暫時隱藏，缺單價時也不得出現 $0', async () => {
     window.api = {
       onDataChanged: vi.fn(() => () => {}),
       onGate: vi.fn(() => () => {}),
@@ -22,9 +22,8 @@ describe('今日總覽', () => {
     } as never
     const w = mount(TodayView, { global: { stubs: ['router-link'] } })
     await flushPromises()
-    expect(w.text()).toContain('Est. cost today—')
+    expect(w.text()).not.toContain('Est. cost today')
     expect(w.text()).not.toContain('$0')
-    expect(w.text()).toContain('no price set')
     w.unmount()
   })
 })

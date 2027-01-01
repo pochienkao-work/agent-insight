@@ -76,7 +76,8 @@ const noData = computed(() => (concept.value === 'skill' ? (skills.value?.totalM
           Based on the SKILL each Claude response is attributed to (shares are relative to all Claude responses and total 100%). "No SKILL" covers responses with no SKILL active.
           <template v-if="agentFilter === 'all'">Shares cover Claude only. SKILL reads for Codex, Gemini, and Antigravity are listed under "SKILL invocations" below; Copilot has no SKILL concept.</template>
         </p>
-        <ShareList :items="skillItems" empty="No data" />
+        <!-- 長條欄為預設寬度的一半，其餘留給數值欄，避免超出卡片 -->
+        <ShareList :items="skillItems" empty="No data" columns="minmax(80px, 24%) calc((76% - 15em - 20px) / 2) minmax(0, 1fr)" />
       </div>
 
       <div class="card block" v-if="concept === 'activity'" data-testid="activity-note">

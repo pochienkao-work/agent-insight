@@ -1,4 +1,18 @@
 import type { HeatCell, HourlyPoint, TokenCounts } from './shared/stats'
+import { isSourceId, type SourceId } from './shared/sources'
+
+const SOURCE_COLORS: Record<SourceId, string> = {
+  'claude-code': 'var(--src-claude)',
+  codex: 'var(--src-codex)',
+  gemini: 'var(--src-gemini)',
+  antigravity: 'var(--src-antigravity)',
+  copilot: 'var(--src-copilot)'
+}
+
+/** 來源 Agent 的代表色（定義於 styles.css）；未知來源回傳 undefined，沿用圖表預設色 */
+export function sourceColor(source: string | null | undefined): string | undefined {
+  return isSourceId(source) ? SOURCE_COLORS[source] : undefined
+}
 
 export interface Segment {
   key: 'input' | 'output' | 'cacheCreation' | 'cacheRead'

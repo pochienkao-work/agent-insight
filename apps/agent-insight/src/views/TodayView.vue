@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Overview } from '../shared/stats'
 import { errorMessage, unwrap } from '../result'
 import { agentArgs, agentFilter } from '../agent-filter'
-import { fillHours, localDayKey, pickHourMetric } from '../charts'
+import { fillHours, localDayKey, pickHourMetric, sourceColor } from '../charts'
 import HourlyChart from '../components/HourlyChart.vue'
 import ShareList, { type ShareItem } from '../components/ShareList.vue'
 import SourceSplit from '../components/SourceSplit.vue'
@@ -13,6 +13,8 @@ import StatCard from '../components/StatCard.vue'
 import { useReloadOnDbReady } from '../composables'
 import { fmtCompact, fmtCost, fmtDateTime, fmtEstimatedCost, fmtInt, fmtPercent, fmtUsd, projectName, sourceLabel } from '../format'
 
+// 「Est. cost today」卡片暫時不顯示；改回 true 即恢復
+const showTodayCost = false
 const data = ref<Overview | null>(null)
 const error = ref('')
 const loading = ref(false)
@@ -53,7 +55,8 @@ const projectItems = computed<ShareItem[]>(() => {
     name: agentFilter.value === 'all' && p.source ? `${sourceLabel(p.source)} · ${projectName(p)}` : projectName(p),
     title: p.displayPath ?? p.folderKey,
     ratio: p.total / top,
-    value: p.total > 0 ? `${fmtCompact(p.total)}${p.costUsd > 0 ? '　' + fmtUsd(p.costUsd) : ''}` : `${p.sessions} sessions`
+    color: sourceColor(p.source),
+    value: p.total > 0 ? fmtCompact(p.total) : `${p.sessions} sessions`
   }))
 })
 
@@ -121,6 +124,7 @@ const bars = computed(() => fillHours(data.value?.hourly ?? [], localDayKey(now.
           :sub="noTokens ? 'This agent has no token data; only counts and times are tracked' : `${fmtInt(data.tokens.total)} tokens`"
         />
         <StatCard
+          v-if="showTodayCost"
           label="Est. cost today"
           :value="noTokens || data.tokens.costAvailable === false ? '—' : fmtUsd(data.tokens.costUsd)"
           :sub="(data.tokens.costIncomplete ? 'Estimated from model prices (incomplete)' : 'Estimated from model prices') + fmtEstimatedCost(data.tokens)"
@@ -147,7 +151,7 @@ const bars = computed(() => fillHours(data.value?.hourly ?? [], localDayKey(now.
       <div class="grid2">
         <div class="card block">
           <h3>Top projects (top 5)</h3>
-          <ShareList :items="projectItems" empty="No data today" />
+          <ShareList :items="projectItems" empty="No data today" columns="minmax(0, 4fr) minmax(0, 1fr) minmax(0, 1fr)" />
         </div>
         <div class="card block" v-if="concept === 'skill'" data-testid="skill-card">
           <h3>SKILL share</h3>

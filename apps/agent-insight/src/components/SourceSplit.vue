@@ -2,11 +2,11 @@
 import { computed } from 'vue'
 import { SOURCE_NOTES } from '../shared/sources'
 import type { ProjectStat, SourceStat } from '../shared/stats'
-import { fmtCompact, fmtCost, fmtInt, fmtPercent, projectName } from '../format'
+import { fmtCompact, fmtInt, fmtPercent, projectName } from '../format'
 import SourceTag from './SourceTag.vue'
 
-// 「全部」模式下依 Agent 拆分：每個 Agent 的 token 占比、費用、回應與提問次數。
-// 沒有 token 紀錄的 Agent（Gemini、Copilot）token 與費用顯示「—」，只顯示次數。
+// 「全部」模式下依 Agent 拆分：每個 Agent 的 token 占比、回應與提問次數。
+// 沒有 token 紀錄的 Agent（Gemini、Copilot）token 顯示「—」，只顯示次數。
 // 傳入 projects 時，每個 Agent 底下會縮排列出該 Agent 的各專案用量。
 const props = defineProps<{ items: SourceStat[]; projects?: ProjectStat[] }>()
 
@@ -31,7 +31,7 @@ const projRatio = (p: ProjectStat, x: SourceStat) => (x.total > 0 ? p.total / x.
     </div>
     <table class="table" data-testid="source-split-table">
       <thead>
-        <tr><th>Agent</th><th class="r">Tokens</th><th class="r">Share</th><th class="r">Est. cost</th><th class="r">Responses</th><th class="r">Prompts</th><th class="r">Sessions</th></tr>
+        <tr><th>Agent</th><th class="r">Tokens</th><th class="r">Share</th><th class="r">Responses</th><th class="r">Prompts</th><th class="r">Sessions</th></tr>
       </thead>
       <tbody v-for="x in items" :key="x.source">
         <tr :data-testid="`split-${x.source}`">
@@ -47,12 +47,9 @@ const projRatio = (p: ProjectStat, x: SourceStat) => (x.total > 0 ? p.total / x.
               :data-testid="`split-${x.source}-estimate`"
               :title="`Estimate (not included in any total above): about ${fmtCompact(x.estimate.inputTokens)} prompt and ${fmtCompact(x.estimate.outputTokens)} response tokens. Derived from the length of saved conversation text; a lower bound (excludes system prompts and tool output) with a potentially large error.`"
             >Est. ≈ {{ fmtCompact(x.estimate.total) }}</span>
-          </td>
-          <td class="r">{{ x.hasTokens && grand > 0 ? fmtPercent(ratio(x)) : '—' }}</td>
-          <td class="r">
-            {{ x.hasTokens ? fmtCost(x) : '—' }}
             <span v-if="!x.hasTokens" class="tag" title="This agent's records have no token usage; only counts and times are tracked">No token data</span>
           </td>
+          <td class="r">{{ x.hasTokens && grand > 0 ? fmtPercent(ratio(x)) : '—' }}</td>
           <td class="r">{{ fmtInt(x.messages) }}</td>
           <td class="r">{{ fmtInt(x.prompts) }}</td>
           <td class="r">{{ fmtInt(x.sessions) }}</td>
@@ -66,7 +63,6 @@ const projRatio = (p: ProjectStat, x: SourceStat) => (x.total > 0 ? p.total / x.
           <td class="proj-name" :title="p.displayPath ?? p.folderKey">└ {{ projectName(p) }}</td>
           <td class="r">{{ x.hasTokens ? fmtCompact(p.total) : '—' }}</td>
           <td class="r">{{ x.hasTokens && x.total > 0 ? fmtPercent(projRatio(p, x)) : '—' }}</td>
-          <td class="r">{{ x.hasTokens ? fmtCost(p) : '—' }}</td>
           <td class="r">{{ fmtInt(p.messages) }}</td>
           <td class="r">—</td>
           <td class="r">{{ fmtInt(p.sessions) }}</td>
