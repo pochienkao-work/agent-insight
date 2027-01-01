@@ -1,0 +1,4 @@
+interface:
+  display_name: "SW Developer"
+  short_description: "實作前後端、DB、API 與測試的程式開發 Skill"
+  default_prompt: "使用 sw-developer 協助實作程式變更，先讀現有 repo，再用最小可驗證變更完成並測試。"

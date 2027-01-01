@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"from models import UserMemory, EasySettings; print\\('UserMemory:', UserMemory.__tablename__\\); print\\('EasySettings memory fields:', [c.name for c in EasySettings.__table__.columns if 'memory' in c.name]\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(pip install *)",
+      "Bash(pip show *)"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Developer"
+  short_description: "實作 LLM provider、prompt、schema 驗證與 eval 的開發 Skill"
+  default_prompt: "使用 llm-developer 協助實作 LLM 功能，確保 provider 封裝、結構化輸出驗證與測試。"

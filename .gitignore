@@ -1,0 +1,23 @@
+*.js.map
+lib/policies/policyDto.*
+
+# agent
+# .agent
+# .claude
+# .agents
+# .xyber
+
+# runtime
+# .my-prompts
+.runtime
+
+# apps
+
+# temp
+tmp
+
+# cache
+.cache
+
+# docs
+docs/guides/API_KEY.md

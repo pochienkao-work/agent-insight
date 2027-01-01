@@ -1,0 +1,39 @@
+{
+  "slide": 10,
+  "title": "資安與合規：企業防護的不可退讓底線",
+  "prompt": "# Codex PPT Slide Image Prompt\n\n## Canvas\n{\n  \"type\": \"16:9 full-slide PowerPoint image\",\n  \"language\": \"Chinese\",\n  \"slide_number\": 10,\n  \"render_slide_number\": false\n}\n\n## Deck Goal\n建立企業一致、可重複、可驗證、可治理的 AI Agent 工作方法論與落地規範\n\n## Required Background\n{\n  \"deck_context\": {\n    \"source_summary\": \"依據 EAIM-STD-001 v1.0 企業標準文件，定義企業使用 AI Agent 的共同工作方法、八階段生命週期、自主等級與風險分級、資產沉澱及 90 天落地藍圖。\",\n    \"core_claim\": \"AI Agent 使用得好，代表在合理成本與風險下，穩定產出符合業務驗收條件的成果；不是使用量或自動化程度越高越好。\",\n    \"canonical_terms\": [\n      \"Task Brief\",\n      \"Context Package\",\n      \"八階段生命週期工作法\",\n      \"A0~A3 自主等級\",\n      \"Human-in-the-loop (HITL)\",\n      \"Delivery Package\",\n      \"Skill\",\n      \"Playbook\"\n    ]\n  }\n}\n\n## Global Style\n{\n  \"name\": \"清爽專業風\",\n  \"visual_direction\": \"clean modern professional deck, calm technical presentation, structured evidence-driven layout, light background with crisp hierarchy\",\n  \"color_palette\": {\n    \"primary\": \"#2563EB or #1E40AF (professional blue)\",\n    \"secondary\": \"#0D9488 (calm teal)\",\n    \"accent\": \"#F59E0B (soft amber)\",\n    \"neutral\": \"slate gray #475569, light border #E2E8F0, card background #FFFFFF\",\n    \"background\": \"#FFFFFF or light gray #F8FAFC\"\n  },\n  \"typography\": {\n    \"title\": \"clear bold sans-serif, report-like and authoritative\",\n    \"body\": \"clean sans-serif, strong hierarchy, exact Traditional Chinese characters\",\n    \"text_quality\": \"Chinese text must be exact, readable, and without garbled characters\"\n  },\n  \"rendering_constraints\": [\n    \"16:9 full canvas presentation, no watermark, no unrelated logo, no extra slide number\",\n    \"Render all Traditional Chinese text cleanly and legibly\"\n  ]\n}\n\n## Input Images\n\n- Image 1: C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png — approved sample slide style reference; style reference only; preserve palette, typography mood, density, texture, and visual identity\n\n\n## Slide\n{\n  \"number\": 10,\n  \"title\": \"資安與合規：企業防護的不可退讓底線\",\n  \"role\": \"architecture\",\n  \"intent\": \"architecture\"\n}\n\n## Text\n{\n  \"title\": \"資安與合規：企業防護的不可退讓底線\",\n  \"key_points\": [\n    \"資料分類與保護：嚴格區分 L1 公開到 L4 機密，機敏與個資嚴禁直接送往外部未受控模型\",\n    \"防禦 Prompt Injection：外部不可信內容（郵件、網頁、上傳檔）隔離處理，工具呼叫實施邊界過濾\",\n    \"最小必要暴露：僅提供完成任務最低限度的文字與資料，落實脫敏與去識別化\",\n    \"監控與事件處置：工具呼叫全日誌留存、異常行為即時中斷、建立快速通報與復原機制\"\n  ],\n  \"speaker_focus\": \"重申企業資安與合規的鐵律，確保在享受 AI 效益的同時防線不被穿透。\"\n}\n\n## Layout\n{\n  \"composition\": \"防禦盾牌與四道資安閘門架構圖，層層把關輸入、提示詞解析、工具操作與對外輸出\",\n  \"intent\": \"建立全方位立體防禦的安全信任感\"\n}\n\n## Visual Elements\n{\n  \"main_visual\": \"四道資安檢驗閘門、盾牌防護圖示、資料脫敏對比圖\"\n}\n\n## Style Reference Rule\nUse Image 1 as the approved sample-slide style reference. Match its palette, typography mood, density, texture, and overall visual identity. Do not copy its exact layout unless this slide's layout explicitly asks for it.\n\n## Input Image Handling Rules\nFor any input image marked as a strict input asset, include it visibly and preserve its content. Do not redraw, replace, relabel, or invent a similar figure. Scale and crop only as needed for composition while keeping the important labels, arrows, data, and relationships recognizable.\n\n## Universal Constraints\n- The final image itself must contain the title and key points.\n- Render Chinese text exactly and legibly; avoid garbled characters.\n- Keep the confirmed deck style consistent while varying layout by slide role.\n- No watermark, unrelated logo, or extra slide number.\n",
+  "out": "slide_10.png",
+  "input_images": [
+    {
+      "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+      "role": "approved sample slide style reference",
+      "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+    }
+  ],
+  "requires_context_images": true,
+  "expected_backend": "image-generator subagent",
+  "sample_generation_method": {
+    "backend_used": "image-generator subagent",
+    "tool_name": "image-generator",
+    "mode": "generate",
+    "prompt_source": "Slide 05 confirmed prompt",
+    "size": "16:9 full-slide PowerPoint image",
+    "approved_sample_path": "c:/Develop/AI/agent-monitor/docs/decks/enterprise-ai-agent-methodology-20261110/origin_image/slide_05.png"
+  },
+  "generation_contract": {
+    "must_use_selected_image_backend": true,
+    "must_match_sample_generation_method": true,
+    "forbidden_final_image_methods": [
+      "local drawing/rendering scripts",
+      "Pillow-generated slides",
+      "SVG/HTML/CSS/canvas screenshots",
+      "python-pptx/PptxGenJS/native PPT layout screenshots",
+      "manually composited text/image overlays"
+    ],
+    "must_return": [
+      "backend_used",
+      "selected_source",
+      "qa_note"
+    ]
+  }
+}

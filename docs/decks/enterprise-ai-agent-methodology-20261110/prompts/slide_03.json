@@ -1,0 +1,39 @@
+{
+  "slide": 3,
+  "title": "企業 AI 協作的十大底層原則",
+  "prompt": "# Codex PPT Slide Image Prompt\n\n## Canvas\n{\n  \"type\": \"16:9 full-slide PowerPoint image\",\n  \"language\": \"Chinese\",\n  \"slide_number\": 3,\n  \"render_slide_number\": false\n}\n\n## Deck Goal\n建立企業一致、可重複、可驗證、可治理的 AI Agent 工作方法論與落地規範\n\n## Required Background\n{\n  \"deck_context\": {\n    \"source_summary\": \"依據 EAIM-STD-001 v1.0 企業標準文件，定義企業使用 AI Agent 的共同工作方法、八階段生命週期、自主等級與風險分級、資產沉澱及 90 天落地藍圖。\",\n    \"core_claim\": \"AI Agent 使用得好，代表在合理成本與風險下，穩定產出符合業務驗收條件的成果；不是使用量或自動化程度越高越好。\",\n    \"canonical_terms\": [\n      \"Task Brief\",\n      \"Context Package\",\n      \"八階段生命週期工作法\",\n      \"A0~A3 自主等級\",\n      \"Human-in-the-loop (HITL)\",\n      \"Delivery Package\",\n      \"Skill\",\n      \"Playbook\"\n    ]\n  }\n}\n\n## Global Style\n{\n  \"name\": \"清爽專業風\",\n  \"visual_direction\": \"clean modern professional deck, calm technical presentation, structured evidence-driven layout, light background with crisp hierarchy\",\n  \"color_palette\": {\n    \"primary\": \"#2563EB or #1E40AF (professional blue)\",\n    \"secondary\": \"#0D9488 (calm teal)\",\n    \"accent\": \"#F59E0B (soft amber)\",\n    \"neutral\": \"slate gray #475569, light border #E2E8F0, card background #FFFFFF\",\n    \"background\": \"#FFFFFF or light gray #F8FAFC\"\n  },\n  \"typography\": {\n    \"title\": \"clear bold sans-serif, report-like and authoritative\",\n    \"body\": \"clean sans-serif, strong hierarchy, exact Traditional Chinese characters\",\n    \"text_quality\": \"Chinese text must be exact, readable, and without garbled characters\"\n  },\n  \"rendering_constraints\": [\n    \"16:9 full canvas presentation, no watermark, no unrelated logo, no extra slide number\",\n    \"Render all Traditional Chinese text cleanly and legibly\"\n  ]\n}\n\n## Input Images\n\n- Image 1: C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png — approved sample slide style reference; style reference only; preserve palette, typography mood, density, texture, and visual identity\n\n\n## Slide\n{\n  \"number\": 3,\n  \"title\": \"企業 AI 協作的十大底層原則\",\n  \"role\": \"concept explanation\",\n  \"intent\": \"concept\"\n}\n\n## Text\n{\n  \"title\": \"企業 AI 協作的十大底層原則\",\n  \"key_points\": [\n    \"目標先於提示：先定義業務問題與驗收條件，再選模型工具\",\n    \"上下文品質優先：提供精準背景與版本，避免無關雜訊干擾\",\n    \"任務拆解、最小權限與驗證不可省略：拆分子任務獨立檢驗、權限隔離、檢驗為先\",\n    \"人類承擔責任與全程追溯：AI 為輔助者，人類負全責，完整留存審計軌跡\"\n  ],\n  \"speaker_focus\": \"解釋指導全體同仁與 Agent 協作的十大原則，強調底線不容退讓。\"\n}\n\n## Layout\n{\n  \"composition\": \"2x5 結構化原則卡片矩陣，每格具備圖標、金句與簡要說明\",\n  \"intent\": \"清晰展現十大原則體系\"\n}\n\n## Visual Elements\n{\n  \"main_visual\": \"雙排卡片陣列、圖示徽章、底線強調橫條\"\n}\n\n## Style Reference Rule\nUse Image 1 as the approved sample-slide style reference. Match its palette, typography mood, density, texture, and overall visual identity. Do not copy its exact layout unless this slide's layout explicitly asks for it.\n\n## Input Image Handling Rules\nFor any input image marked as a strict input asset, include it visibly and preserve its content. Do not redraw, replace, relabel, or invent a similar figure. Scale and crop only as needed for composition while keeping the important labels, arrows, data, and relationships recognizable.\n\n## Universal Constraints\n- The final image itself must contain the title and key points.\n- Render Chinese text exactly and legibly; avoid garbled characters.\n- Keep the confirmed deck style consistent while varying layout by slide role.\n- No watermark, unrelated logo, or extra slide number.\n",
+  "out": "slide_03.png",
+  "input_images": [
+    {
+      "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+      "role": "approved sample slide style reference",
+      "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+    }
+  ],
+  "requires_context_images": true,
+  "expected_backend": "image-generator subagent",
+  "sample_generation_method": {
+    "backend_used": "image-generator subagent",
+    "tool_name": "image-generator",
+    "mode": "generate",
+    "prompt_source": "Slide 05 confirmed prompt",
+    "size": "16:9 full-slide PowerPoint image",
+    "approved_sample_path": "c:/Develop/AI/agent-monitor/docs/decks/enterprise-ai-agent-methodology-20261110/origin_image/slide_05.png"
+  },
+  "generation_contract": {
+    "must_use_selected_image_backend": true,
+    "must_match_sample_generation_method": true,
+    "forbidden_final_image_methods": [
+      "local drawing/rendering scripts",
+      "Pillow-generated slides",
+      "SVG/HTML/CSS/canvas screenshots",
+      "python-pptx/PptxGenJS/native PPT layout screenshots",
+      "manually composited text/image overlays"
+    ],
+    "must_return": [
+      "backend_used",
+      "selected_source",
+      "qa_note"
+    ]
+  }
+}

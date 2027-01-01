@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "history": [
+    {
+      "from": "created",
+      "to": "jobs_prepared",
+      "at": "2026-11-10T12:56:11Z",
+      "note": "prepared slide prompt jobs"
+    },
+    {
+      "from": "jobs_prepared",
+      "to": "blocked",
+      "at": "2026-11-10T13:01:13Z",
+      "note": "slide_06: 429 RESOURCE_EXHAUSTED: gemini-3.1-flash-image weekly capacity exhausted"
+    }
+  ],
+  "updated_at": "2026-11-10T13:01:13Z"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloud Developer"
+  short_description: "實作 OAuth、token、secret、外部 API 與部署設定的開發 Skill"
+  default_prompt: "使用 cloud-developer 協助實作雲端或外部服務整合，確保 OAuth、secret、timeout 與錯誤處理安全可用。"

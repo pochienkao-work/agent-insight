@@ -1,0 +1,342 @@
+{
+  "run_status": "blocked",
+  "deck_name": "enterprise-ai-agent-methodology-20261110",
+  "selected_backend": "image-generator subagent",
+  "sample_generation_method": {
+    "backend_used": "image-generator subagent",
+    "tool_name": "image-generator",
+    "mode": "generate",
+    "prompt_source": "Slide 05 confirmed prompt",
+    "size": "16:9 full-slide PowerPoint image",
+    "approved_sample_path": "c:/Develop/AI/agent-monitor/docs/decks/enterprise-ai-agent-methodology-20261110/origin_image/slide_05.png"
+  },
+  "max_concurrent_slides": 4,
+  "slides": [
+    {
+      "slide_id": "slide_01",
+      "number": 1,
+      "title": "企業 AI Agent 工作方法論",
+      "job": "prompts/slide_01.json",
+      "out": "origin_image/slide_01.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "recorded",
+      "dispatch": {
+        "agent_id": "883f9b43-aa89-41bd-a141-a92d5492714a",
+        "agent_nickname": "Slide 01 Generator",
+        "prompt": "prompts/slide_01.json",
+        "prompt_sha256": "3784803c73d6ba9101a4fcdf0d15314bd2de126aef5bf7a9b3b787d854b17809",
+        "dispatched_at": "2026-11-10T12:57:39Z"
+      },
+      "result": {
+        "agent_id": "883f9b43-aa89-41bd-a141-a92d5492714a",
+        "backend_used": "image-generator subagent",
+        "selected_source": "C:\\Users\\user\\.gemini\\antigravity\\brain\\243c2aae-6052-48ec-8631-2cda25034a4f\\slide_01_1794315474553.jpg",
+        "selected_source_sha256": "b2859b47e9dd76152dc9e2e119645a9fb807e3cc9bffd789f893ebbe43dbce21",
+        "final_image": "origin_image/slide_01.png",
+        "final_image_sha256": "b2859b47e9dd76152dc9e2e119645a9fb807e3cc9bffd789f893ebbe43dbce21",
+        "expected_backend": "image-generator subagent",
+        "expected_backend_labels": [
+          "image-generator subagent",
+          "image-generator"
+        ],
+        "sample_generation_method_matched": true,
+        "qa_note": "Text readable, style matches slide_05, cover layout authoritative.",
+        "recorded_at": "2026-11-10T12:58:23Z"
+      },
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_02",
+      "number": 2,
+      "title": "從「盲目用量」走向「業務價值」",
+      "job": "prompts/slide_02.json",
+      "out": "origin_image/slide_02.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "recorded",
+      "dispatch": {
+        "agent_id": "1767d79f-d5cc-4ed9-a0ab-8375eeb7208d",
+        "agent_nickname": "Slide 02 Generator",
+        "prompt": "prompts/slide_02.json",
+        "prompt_sha256": "a911c9b4bc8f15687991caac221359f868e70f1527c3a97f67dd575d77a63096",
+        "dispatched_at": "2026-11-10T12:57:53Z"
+      },
+      "result": {
+        "agent_id": "1767d79f-d5cc-4ed9-a0ab-8375eeb7208d",
+        "backend_used": "image-generator subagent",
+        "selected_source": "C:\\Users\\user\\.gemini\\antigravity\\brain\\243c2aae-6052-48ec-8631-2cda25034a4f\\slide_02_1794315490461.jpg",
+        "selected_source_sha256": "fbb7b02edeac6f6070922cde1562e261c4315c85804c6ae8c459dc55f46f31a6",
+        "final_image": "origin_image/slide_02.png",
+        "final_image_sha256": "fbb7b02edeac6f6070922cde1562e261c4315c85804c6ae8c459dc55f46f31a6",
+        "expected_backend": "image-generator subagent",
+        "expected_backend_labels": [
+          "image-generator subagent",
+          "image-generator"
+        ],
+        "sample_generation_method_matched": true,
+        "qa_note": "Text readable, style matches slide_05, comparison layout crisp.",
+        "recorded_at": "2026-11-10T12:58:43Z"
+      },
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_03",
+      "number": 3,
+      "title": "企業 AI 協作的十大底層原則",
+      "job": "prompts/slide_03.json",
+      "out": "origin_image/slide_03.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "recorded",
+      "dispatch": {
+        "agent_id": "14d9f7ea-2073-4247-af32-084657c7ffce",
+        "agent_nickname": "Slide 03 Generator",
+        "prompt": "prompts/slide_03.json",
+        "prompt_sha256": "d8438b3f7633b8fbeee27e8b3cc041c1b6a159a14a1f6d9c448752bec8c3fafc",
+        "dispatched_at": "2026-11-10T12:57:53Z"
+      },
+      "result": {
+        "agent_id": "14d9f7ea-2073-4247-af32-084657c7ffce",
+        "backend_used": "image-generator subagent",
+        "selected_source": "C:\\Users\\user\\.gemini\\antigravity\\brain\\243c2aae-6052-48ec-8631-2cda25034a4f\\slide_03_1794315563217.jpg",
+        "selected_source_sha256": "16d35b353f8bcc33db86f0b4ba249b58c4d8531c127f85dbbbc91ce15c280be3",
+        "final_image": "origin_image/slide_03.png",
+        "final_image_sha256": "16d35b353f8bcc33db86f0b4ba249b58c4d8531c127f85dbbbc91ce15c280be3",
+        "expected_backend": "image-generator subagent",
+        "expected_backend_labels": [
+          "image-generator subagent",
+          "image-generator"
+        ],
+        "sample_generation_method_matched": true,
+        "qa_note": "Text readable, style matches slide_05, 2x5 principles card matrix clear.",
+        "recorded_at": "2026-11-10T12:59:49Z"
+      },
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_04",
+      "number": 4,
+      "title": "組織角色架構與人類責任底線",
+      "job": "prompts/slide_04.json",
+      "out": "origin_image/slide_04.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "recorded",
+      "dispatch": {
+        "agent_id": "1c684db6-9bde-483a-b85f-bf4cf78e6a11",
+        "agent_nickname": "Slide 04 Generator",
+        "prompt": "prompts/slide_04.json",
+        "prompt_sha256": "62ca74a5356d891706e9f0bde67597fafcb7d0c6c6bab6b37c601150036b11e4",
+        "dispatched_at": "2026-11-10T12:57:53Z"
+      },
+      "result": {
+        "agent_id": "1c684db6-9bde-483a-b85f-bf4cf78e6a11",
+        "backend_used": "image-generator subagent",
+        "selected_source": "C:\\Users\\user\\.gemini\\antigravity\\brain\\243c2aae-6052-48ec-8631-2cda25034a4f\\slide_04_1794315525704.jpg",
+        "selected_source_sha256": "d5c17ca26863082c4e1b51e5b38ca63874c528dbe4a170812bb4d2c6ec97594f",
+        "final_image": "origin_image/slide_04.png",
+        "final_image_sha256": "d5c17ca26863082c4e1b51e5b38ca63874c528dbe4a170812bb4d2c6ec97594f",
+        "expected_backend": "image-generator subagent",
+        "expected_backend_labels": [
+          "image-generator subagent",
+          "image-generator"
+        ],
+        "sample_generation_method_matched": true,
+        "qa_note": "Text readable, style matches slide_05, roles and responsibilities captured.",
+        "recorded_at": "2026-11-10T12:59:40Z"
+      },
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_05",
+      "number": 5,
+      "title": "核心骨幹：八階段生命週期工作法",
+      "job": "prompts/slide_05.json",
+      "out": "origin_image/slide_05.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "accepted",
+      "dispatch": null,
+      "result": {
+        "final_image": "origin_image/slide_05.png",
+        "accepted_sample": true
+      },
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_06",
+      "number": 6,
+      "title": "任務規劃前置：黃金前四步",
+      "job": "prompts/slide_06.json",
+      "out": "origin_image/slide_06.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "blocked",
+      "dispatch": {
+        "agent_id": "58e42afc-d20f-4c02-8a62-b115c20a5dc4",
+        "agent_nickname": "Slide 06 Generator",
+        "prompt": "prompts/slide_06.json",
+        "prompt_sha256": "a25daf5d6d3276e84c2845cb71a216eb6ab6a518d47aa333ecfced72d0a94953",
+        "dispatched_at": "2026-11-10T13:00:12Z"
+      },
+      "result": null,
+      "blocker": {
+        "agent_id": "58e42afc-d20f-4c02-8a62-b115c20a5dc4",
+        "reason": "429 RESOURCE_EXHAUSTED: gemini-3.1-flash-image weekly capacity exhausted",
+        "blocked_at": "2026-11-10T13:01:13Z"
+      }
+    },
+    {
+      "slide_id": "slide_07",
+      "number": 7,
+      "title": "執行驗證與資產化：落地後四步",
+      "job": "prompts/slide_07.json",
+      "out": "origin_image/slide_07.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_08",
+      "number": 8,
+      "title": "自主等級與風險相稱原則",
+      "job": "prompts/slide_08.json",
+      "out": "origin_image/slide_08.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_09",
+      "number": 9,
+      "title": "將個人經驗沉澱為企業級 AI 資產",
+      "job": "prompts/slide_09.json",
+      "out": "origin_image/slide_09.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_10",
+      "number": 10,
+      "title": "資安與合規：企業防護的不可退讓底線",
+      "job": "prompts/slide_10.json",
+      "out": "origin_image/slide_10.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_11",
+      "number": 11,
+      "title": "能力進階路徑：從隨性使用到敏捷演化",
+      "job": "prompts/slide_11.json",
+      "out": "origin_image/slide_11.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    },
+    {
+      "slide_id": "slide_12",
+      "number": 12,
+      "title": "90 天落地藍圖與持續改善 PDCA",
+      "job": "prompts/slide_12.json",
+      "out": "origin_image/slide_12.png",
+      "input_images": [
+        {
+          "path": "C:\\Develop\\AI\\agent-monitor\\docs\\decks\\enterprise-ai-agent-methodology-20261110\\origin_image\\slide_05.png",
+          "role": "approved sample slide style reference",
+          "fidelity": "style reference only; preserve palette, typography mood, density, texture, and visual identity"
+        }
+      ],
+      "requires_context_images": true,
+      "status": "pending",
+      "dispatch": null,
+      "result": null,
+      "blocker": null
+    }
+  ],
+  "updated_at": "2026-11-10T13:01:13Z"
+}
