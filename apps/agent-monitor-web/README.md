@@ -4,7 +4,7 @@
 
 - 需求：`.runtime/req-analyst/agent-monitor-web-20261021/spec.md`（v0.6 已定案；原始需求 `docs/specs/web-requirements.md`）
 - 開發計畫與各步驟產出、驗收報告：`.runtime/dev-pilot/agent-monitor-web-20261021/`（`plan.md`、`step-00N-output.md`、`summary.md`）
-- 版本：**0.2.1**（未發布；版本規則見 [AGENTS.md](AGENTS.md)，發布說明見 [RELEASE-NOTES.md](RELEASE-NOTES.md)）
+- 版本：**0.2.1**（2027-01-02 發布；版本規則見 [AGENTS.md](AGENTS.md)，發布說明見 [RELEASE-NOTES.md](RELEASE-NOTES.md)）
 
 ## 功能
 
@@ -54,11 +54,12 @@
 
 | 路徑 | 說明 |
 |------|------|
-| `backend/` | Python FastAPI：`app/`（設定、連線池、migration、認證、查詢 `queries/`、路由 `routers/`（18 個模組）、協作教練分析 `coach/`（23 個模組，另有 `llm/` 子套件 5 個檔案））、`migrations/`（`web` schema，001–013）、`tests/`（pytest，24 個 `test_*.py`）、`Dockerfile`、`start.bat` |
-| `frontend/` | Vue 3 + Vite + TypeScript：`src/app/`（`views/` 21 個畫面、`components/` 16 個元件、API 用戶端、路由）、`src/shared/`（型別）、`tests/`（vitest，21 個 `*.test.ts`）、`Dockerfile`、`nginx.conf`、`start.bat` |
-| `db/` | Docker 資料庫初始化：`initdb/`（`10-schema.sh`、`50-demo-data.sh`、`90-grants.sh`）、`seed-demo-data.sql`（去識別化示範資料） |
+| `backend/` | Python FastAPI：`app/`（設定、連線池、migration、認證、查詢 `queries/`、路由 `routers/`（18 個模組）、協作教練分析 `coach/`（23 個模組，另有 `llm/` 子套件 5 個檔案））、`migrations/`（`web` schema，001–013）、`tests/`（pytest，25 個 `test_*.py`）、`Dockerfile`、`start.bat` |
+| `frontend/` | Vue 3 + Vite + TypeScript：`src/app/`（`views/` 21 個畫面、`components/` 17 個元件、`assets/agents/` Agent 圖示、API 用戶端、路由）、`src/shared/`（型別）、`tests/`（vitest，22 個 `*.test.ts`）、`Dockerfile`、`nginx.conf`、`start.bat` |
+| `db/` | Docker 資料庫初始化：`initdb/`（`10-schema.sh`、`50-demo-data.sh`、`90-grants.sh`）、`seed-demo-data.sql`（去識別化示範資料）、`grant-antigravity-detail.sql`（既有部署手動授權） |
+| `ingest/` | AgentInsight 上報接收服務（獨立 FastAPI）：`app/`、`sql/`（資料庫角色）、`tests/`、`first-start.ps1`、`provision.py`、`issue_token.py`、`Dockerfile`；`secrets/` 不進版控（見「Ingest Service」） |
 | `scripts/` | 端到端驗證：`demo_db.py`（建立含假資料的示範資料庫）、`coach_demo.py`（協作教練的虛構使用者與模擬資料）、`e2e-browser.mjs`（真實瀏覽器流程與截圖）、`e2e-coach.mjs`（協作教練流程）、`out-coach/`（教練流程截圖輸出） |
-| 根目錄 | `docker-compose.yml`、`start.bat`、`.env.example`（`.env` 不進版控）、`amw-images.tar`／`amw-images.20261022.tar`（Docker 映像備份檔） |
+| 根目錄 | `docker-compose.yml`、`start.bat`、`.env.example`（`.env` 不進版控）、`VERSION`、`AGENTS.md`、`RELEASE-NOTES.md`、`amw-images.tar`／`amw-images.20261103.tar`（Docker 映像備份檔）、`am-before-009.dump`（資料庫備份）；備份檔不進版控 |
 
 樣式沿用 AgentMonitor 已落地的 Ynex 風格（紫色主色、卡片、側欄、亮暗色），文字為繁體中文；查詢畫面與圖表元件由 AgentMonitor 渲染層複製調整，後端查詢以 SQL 為準自 TypeScript 移植為 Python（口徑一致，已對照驗證）。
 
@@ -405,6 +406,8 @@ backend 容器正常運行時也可用 `docker compose exec backend python -m ap
 2. `python ingest/issue_token.py --tokens ingest/secrets/tokens.json --hostname <電腦> --os-user <帳號>` 配發 Token（`ingest/secrets/` 不進版控）。
 3. `docker compose --profile ingest up -d --build ingest`，前面加 HTTPS 反向代理。
 
+另有兩支輔助腳本：`pwsh ingest/first-start.ps1` 供首次啟動（可重複執行；依序產生密碼、建立角色、配發 Token、啟動容器與健康檢查；前提為 db 容器已執行、`public` migration 已到 009、主機有 Python 3）；`ingest/provision.py` 一次完成 Token 配發與 `config.json` 產生（支援 CSV 批次；產出含明文 Token，交付後應刪除本機副本）。
+
 完整步驟、反向代理設定與合規簽核見[上線檢核清單](../../docs/guides/agent-insight-rollout-checklist.md)。測試：在 `ingest/` 執行 `bash tests/run.sh`（需 Docker 與 `requirements-dev.txt`）。
 
 ## 測試與驗證
@@ -422,7 +425,7 @@ pnpm typecheck; pnpm test; pnpm build
 
 端到端（真實瀏覽器）：見 `scripts/e2e-browser.mjs` 檔頭的步驟。
 
-目前測試檔：後端 `backend/tests/` 24 個 `test_*.py`、前端 `frontend/tests/` 21 個 `*.test.ts`（以檔案數計，未重新執行）。
+目前測試檔：後端 `backend/tests/` 25 個 `test_*.py`、前端 `frontend/tests/` 22 個 `*.test.ts`（以檔案數計，未重新執行）。
 
 驗證結果（2026-10-21，詳見 `summary.md`）：後端 pytest 103 項、前端 vitest 89 項、`vue-tsc` 與 `vite build` 通過；真實瀏覽器（Edge）對真實前後端的流程 41 項通過；查詢結果與 AgentMonitor 的 TypeScript 查詢在真實資料上逐欄位比對 0 差異。
 
@@ -470,9 +473,9 @@ pnpm typecheck; pnpm test; pnpm build
 
 | 版本 | 日期 | 摘要 |
 |------|------|------|
-| 未發布 | 2027-01-01 | 「提問歷史」與「Session 產出」合併為「對話紀錄」；`/data/sessions` 新增 `q`（計畫 `session-timeline-20270101`；無 DB 變更） |
-| 未發布 | 2026-12-31 | 新增 `ingest/` 服務與 compose `ingest` profile（計畫 `agent-insight-20261231`）；`amw_ingest` 只在一次性開發庫套用，正式庫尚未套用 |
-| 未發布 | 2026-12-03 | Antigravity 來源、Agent 詳細動作、單價與保存期限維護（需求 `antigravity-source-20261203`；web migration 013，套用到開發庫 `127.0.0.1:5433`，`5434` 與正式環境尚未套用） |
+| 0.2.1 | 2027-01-01 | 「提問歷史」與「Session 產出」合併為「對話紀錄」；`/data/sessions` 新增 `q`（計畫 `session-timeline-20270101`；無 DB 變更） |
+| 0.2.1 | 2026-12-31 | 新增 `ingest/` 服務與 compose `ingest` profile（計畫 `agent-insight-20261231`）；`amw_ingest` 只在一次性開發庫套用，正式庫尚未套用 |
+| 0.2.1 | 2026-12-03 | Antigravity 來源、Agent 詳細動作、單價與保存期限維護（需求 `antigravity-source-20261203`；web migration 013，套用到開發庫 `127.0.0.1:5433`，`5434` 與正式環境尚未套用） |
 | 0.2.0 | 2026-11-02 | 新增 Agent Coaching（計畫 `agent-coach-20261102`，11 步；migration 002～010）。migration 002～010 已套用到開發庫 `127.0.0.1:5434/agent_monitor` |
 | 0.1.0 | 2026-10-21 | 首版：認證與使用者／對應管理、查詢（個人與全體）、全體統計、前端；依 spec `agent-monitor-web-20261021` v0.6 實作，計畫 `agent-monitor-web-20261021`（9 步） |
 
@@ -488,5 +491,5 @@ pnpm typecheck; pnpm test; pnpm build
 
 ## 最後同步時間
 
-2026-11-12 15:27（由 `/repo-update update agent-monitor-web` 同步）
+2027-01-02 00:53（由 `/repo-update update agent-monitor-web` 同步）
 
