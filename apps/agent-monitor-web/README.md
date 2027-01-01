@@ -4,7 +4,7 @@
 
 - 需求：`.runtime/req-analyst/agent-monitor-web-20261021/spec.md`（v0.6 已定案；原始需求 `docs/specs/web-requirements.md`）
 - 開發計畫與各步驟產出、驗收報告：`.runtime/dev-pilot/agent-monitor-web-20261021/`（`plan.md`、`step-00N-output.md`、`summary.md`）
-- 版本：**0.1.0**（首版；修訂紀錄見文末）
+- 版本：**0.2.1**（未發布；版本規則見 [AGENTS.md](AGENTS.md)，發布說明見 [RELEASE-NOTES.md](RELEASE-NOTES.md)）
 
 ## 功能
 

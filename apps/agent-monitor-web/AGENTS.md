@@ -74,6 +74,24 @@ AgentMonitor 的 Web 版本，彙整管理所有使用者的 AI Agent 使用情�
 - `AMW_SECRET_KEY` 同時用於產生使用者代號，更換會使既有報告的代號對不上。
 - `.env` 不入版控；不得在程式、文件、日誌寫入密碼或金鑰。`amw-images*.tar` 為映像備份，未經確認不得刪除。
 
+## 版本定義
+
+- **格式**：`MAJOR.MINOR.PATCH`。整個 AgentMonitorWeb（`frontend/`、`backend/`、`ingest/`、`web` schema）共用一個產品版號，`ingest/` 不另編號。
+- **單一來源**：[VERSION](VERSION)。`frontend/package.json` 的 `version` 與 README 的版本欄位須同步。
+- **MAJOR.MINOR**：跟隨 GitHub 版本分支名稱（分支 `v0.2_Web-Session-History` → `0.2`），不自行決定；在 `main` 上發布時，以併入的版本分支為準。
+- **PATCH**：每做一次 Repo release 增加 1。MAJOR.MINOR 改變時 PATCH 歸 0。
+- **不併入產品版號**：規則版本、公式版本、prompt 版本、`web` migration 編號各自遞增。
+- **發布說明**：[RELEASE-NOTES.md](RELEASE-NOTES.md) 以產品版號為標題（不使用 `/repo-update` 的 `vN` 編號），每版附相容性表。
+
+發布步驟：
+
+1. 開發中的變更記在 `RELEASE-NOTES.md` 最上方、標示「未發布」的版號段落。
+2. 發布時確認 `VERSION` 的 MAJOR.MINOR 與分支一致、PATCH 為上一次發布版號加 1，並將「未發布」改為發布日期。
+3. 通過後端測試，以及前端的 `pnpm typecheck`、`pnpm test`、`pnpm build`。
+4. 合併到 `main`，建立 git tag `amw-vX.Y.Z`；映像備份檔命名為 `amw-images-X.Y.Z.tar`。
+
+合併、tag 與推送須經使用者要求才執行。`/api/health` 與畫面頁尾顯示版號尚未實作。
+
 ## 指令與驗證
 
 ```powershell
@@ -102,3 +120,4 @@ docker compose up -d --build
 | 2026-12-31 | `public` 只讀規則新增 Ingest Service 例外（規劃中） |
 | 2026-12-31 | Ingest Service 開發版完成（`ingest/`） |
 | 2027-01-01 | 「提問歷史」與「Session 產出」合併為「對話紀錄」（計畫 `session-timeline-20270101`） |
+| 2027-01-02 | 新增「版本定義」、`VERSION` 與 `RELEASE-NOTES.md` |
