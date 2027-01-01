@@ -1,4 +1,4 @@
-import type { HourlyStats, Overview, ProjectStat, SearchResult, SessionDetail, SessionOutputs, SessionSummary, SkillStats, SourceStat, TokenStats } from '../src/shared/stats'
+import type { HourlyStats, Overview, ProjectStat, SessionDetail, SessionOutputs, SessionSummary, SkillStats, SourceStat, TokenStats } from '../src/shared/stats'
 
 export const counts = (total = 0, cost = 0) => ({
   input: total, output: 0, cacheCreation: 0, cacheRead: 0, total, costUsd: cost, unpricedMessages: 0,
@@ -43,14 +43,6 @@ export const tokenStats = (): TokenStats => ({
   range: { from: '2026-10-15T00:00:00+08:00', to: '2026-10-21T13:30:00+08:00' },
   totals: { ...counts(4500, 0.0315), messages: 2 },
   byModel: [{ model: 'test-model', messages: 2, ...counts(4500, 0.0315) }], bySource: [sourceStat()], noTokenSources: []
-})
-
-export const searchResult = (): SearchResult => ({
-  total: 1,
-  hits: [{
-    messageId: 7, source: 'claude-code', role: 'user', ts: '2026-10-21T04:00:00Z', sessionId: 'S1', sessionTitle: 'Alice 的工作階段',
-    projectId: 1, folderKey: 'alice-proj', displayPath: '/work/alice', snippet: 'alice 想問 alpha 專案的進度', hostname: 'HOST-A', osUser: 'alice'
-  }]
 })
 
 export const detail = (): SessionDetail => ({

@@ -56,10 +56,11 @@ def sessions(
     limit: int | None = Query(None, ge=1, le=200),
     offset: int | None = Query(None, ge=0),
     project_id: int | None = Query(None, alias="projectId"),
+    q: str = Query("", max_length=200),
     ctx: Ctx = Depends(get_ctx),
 ) -> list[dict]:
     with request.app.state.pools.read.connection() as conn:
-        return q_sessions.list_sessions(conn, ctx.scope, ctx.tz, range, limit, offset, project_id)
+        return q_sessions.list_sessions(conn, ctx.scope, ctx.tz, range, limit, offset, project_id, q=q)
 
 
 @router.get("/search")

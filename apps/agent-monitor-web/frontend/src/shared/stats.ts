@@ -145,6 +145,9 @@ export interface SessionSummary {
   messages: number
   tokens: number
   changedFiles: number
+  /** 清單帶關鍵字時：命中的訊息數（只有標題符合時為 0）與最早一則命中的片段 */
+  matchCount?: number
+  snippet?: string | null
   /** 子 Agent 對話：由主對話派工產生 */
   isSubagent?: boolean
   agentName?: string | null

@@ -15,11 +15,16 @@ export interface ShareItem {
   /** 子項（例如專案內各 Agent 的用量），縮排顯示在該項下方 */
   children?: ShareItem[]
 }
-defineProps<{ items: ShareItem[]; empty?: string }>()
+defineProps<{
+  items: ShareItem[]
+  empty?: string
+  /** 名稱欄加寬一倍（名稱較長的清單） */
+  wideName?: boolean
+}>()
 </script>
 
 <template>
-  <ul class="share" data-testid="share-list">
+  <ul class="share" :class="{ 'wide-name': wideName }" data-testid="share-list">
     <template v-for="it in items" :key="it.key">
       <li :title="it.title" :class="{ muted: it.muted }">
         <div class="name">{{ it.name }}</div>
@@ -40,6 +45,8 @@ defineProps<{ items: ShareItem[]; empty?: string }>()
 .share { list-style: none; margin: 0; padding: 0; }
 .share li { display: grid; grid-template-columns: minmax(80px, 24%) 1fr 15em; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; }
 .share li.empty { display: block; }
+/* 名稱欄 24% → 48%；數值欄同時縮窄，保留長條的空間 */
+.share.wide-name li:not(.empty) { grid-template-columns: minmax(80px, 48%) minmax(40px, 1fr) 10em; }
 .share li.child { padding: 1px 0 1px 18px; font-size: 12px; }
 .child .track { height: 5px; }
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

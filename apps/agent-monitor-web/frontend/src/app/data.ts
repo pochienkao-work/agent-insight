@@ -3,7 +3,7 @@
 import { api } from './api'
 import { scopeParams } from './scope-filter'
 import type {
-  Overview, RangeKey, SearchResult, SessionDetail, SessionOutputs, SessionSummary, SkillStats, HourlyStats, ProjectStat, TokenStats
+  Overview, RangeKey, SessionDetail, SessionOutputs, SessionSummary, SkillStats, HourlyStats, ProjectStat, TokenStats
 } from '../shared/stats'
 
 export function browserTimezone(): string | undefined {
@@ -16,19 +16,13 @@ export function browserTimezone(): string | undefined {
 
 const common = (source?: string) => ({ source, tz: browserTimezone(), ...scopeParams() })
 
-export interface SearchArgs {
-  q: string
-  limit?: number
-  offset?: number
-  range?: RangeKey
-  source?: string
-}
-
 export interface SessionListArgs {
   limit?: number
   offset?: number
   range?: RangeKey
   projectId?: number
+  /** 內容或標題關鍵字 */
+  q?: string
   source?: string
 }
 
@@ -40,10 +34,8 @@ export const dataApi = {
   hourly: (range: RangeKey, source?: string) => api<HourlyStats>('/data/stats/hourly', { query: { range, ...common(source) } }),
   sessions: (p: SessionListArgs = {}) =>
     api<SessionSummary[]>('/data/sessions', {
-      query: { range: p.range, limit: p.limit, offset: p.offset, projectId: p.projectId, ...common(p.source) }
+      query: { range: p.range, limit: p.limit, offset: p.offset, projectId: p.projectId, q: p.q, ...common(p.source) }
     }),
-  search: (p: SearchArgs) =>
-    api<SearchResult>('/data/search', { query: { q: p.q, range: p.range, limit: p.limit, offset: p.offset, ...common(p.source) } }),
   sessionDetail: (id: string) => api<SessionDetail>(`/data/sessions/${encodeURIComponent(id)}`, { query: common() }),
   sessionOutputs: (id: string) => api<SessionOutputs>(`/data/sessions/${encodeURIComponent(id)}/outputs`, { query: common() })
 }

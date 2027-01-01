@@ -38,7 +38,10 @@ const projRatio = (p: ProjectStat, x: SourceStat) => (x.total > 0 ? p.total / x.
           <td><SourceTag :source="x.source" />
             <span v-if="x.source === 'antigravity'" class="tag warn" :title="SOURCE_NOTES.antigravity" data-testid="split-antigravity-unverified">token 未驗證</span></td>
           <td class="r">{{ x.hasTokens ? fmtCompact(x.total) : '—' }}</td>
-          <td class="r">{{ x.hasTokens && grand > 0 ? fmtPercent(ratio(x)) : '—' }}</td>
+          <td class="r">
+            <!-- 色塊是上方占比長條的圖例 -->
+            <span v-if="x.total > 0" class="swatch" :class="'seg-' + x.source" aria-hidden="true"></span>{{ x.hasTokens && grand > 0 ? fmtPercent(ratio(x)) : '—' }}
+          </td>
           <td class="r">
             {{ x.hasTokens ? fmtCost(x) : '—' }}
             <span v-if="!x.hasTokens" class="tag" title="這個 Agent 的紀錄沒有 token 用量，只統計次數與時間">無 token 資料</span>
@@ -69,6 +72,7 @@ const projRatio = (p: ProjectStat, x: SourceStat) => (x.total > 0 ? p.total / x.
 <style scoped>
 .stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--border); margin-bottom: 12px; }
 .seg { height: 100%; }
+.swatch { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
 .proj td { font-size: 13px; color: var(--muted, inherit); }
 .proj-name { padding-left: 20px; }
 .seg-claude-code { background: var(--src-claude); }

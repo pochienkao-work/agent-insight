@@ -26,9 +26,10 @@ def like_pattern(q: str) -> str:
     return "%" + re.sub(r"([\\%_])", r"\\\1", q) + "%"
 
 
-def session_select(f: Features) -> str:
+def session_select(f: Features, extra: str = "") -> str:
+    """extra：附加在欄位清單尾端的欄位（須以逗號開頭）。"""
     sub = "s.is_subagent, s.agent_name, s.parent_session_id" if f.subagent else "false AS is_subagent, NULL::text AS agent_name, NULL::text AS parent_session_id"
-    return _SESSION_SELECT.replace("{subagent}", sub)
+    return _SESSION_SELECT.replace("{subagent}", sub).replace("{extra}", extra)
 
 
 _SESSION_SELECT = """
@@ -39,7 +40,7 @@ _SESSION_SELECT = """
             FROM usage u JOIN message m ON m.id = u.message_id WHERE m.session_id = s.session_id) AS tokens,
          EXISTS (SELECT 1 FROM usage u JOIN message m ON m.id = u.message_id WHERE m.session_id = s.session_id) AS has_tokens,
          (SELECT count(DISTINCT t.file_path) FROM tool_call t JOIN message m ON m.id = t.message_id
-            WHERE m.session_id = s.session_id AND t.file_path IS NOT NULL) AS changed_files
+            WHERE m.session_id = s.session_id AND t.file_path IS NOT NULL) AS changed_files{extra}
   FROM session s JOIN project p ON p.id = s.project_id"""
 
 
@@ -67,21 +68,48 @@ def to_summary(r: dict) -> dict:
 
 def list_sessions(
     conn, scope: Scope, tz: str, range_key: str = "all", limit: int | None = None, offset: int | None = None,
-    project_id: int | None = None, now: datetime | None = None,
+    project_id: int | None = None, now: datetime | None = None, q: str = "",
 ) -> list[dict]:
-    """依最後活動時間由新到舊。"""
+    """依最後活動時間由新到舊。
+
+    有關鍵字時只列出內容或標題符合者，並附 matchCount（命中訊息數）與 snippet（最早一則命中的片段）；
+    此時時間範圍依命中訊息的時間（只有標題符合者依最後活動時間）。"""
+    q = (q or "").strip()
     rng = resolve_range(range_key, tz, now)
     params = {
         "t_from": rng.start, "t_to": rng.end, "lim": clamp(limit, 50, 200), "off": max(0, int(offset or 0)),
         "pid": project_id, **scope.params(),
     }
-    where = f"WHERE s.last_ts >= %(t_from)s AND s.last_ts < %(t_to)s AND {scope.sql('s')}"
+    in_range = "s.last_ts >= %(t_from)s AND s.last_ts < %(t_to)s"
+    cte = join = extra = ""
+    if q:
+        params["q"] = like_pattern(q)
+        cte = """WITH hit AS (
+          SELECT m.session_id, count(DISTINCT m.id) AS match_count,
+                 (array_agg(p.content ORDER BY m.ts, m.id, p.seq))[1] AS match_content
+            FROM message_part p JOIN message m ON m.id = p.message_id
+           WHERE m.ts >= %(t_from)s AND m.ts < %(t_to)s AND p.content ILIKE %(q)s ESCAPE '\\'
+           GROUP BY m.session_id)"""
+        join = "LEFT JOIN hit ON hit.session_id = s.session_id"
+        extra = ", hit.match_count, hit.match_content"
+        in_range = f"(hit.session_id IS NOT NULL OR (s.title ILIKE %(q)s ESCAPE '\\' AND {in_range}))"
+    where = f"WHERE {in_range} AND {scope.sql('s')}"
     if project_id is not None:
         where += " AND p.id = %(pid)s"
     rows = dict_exec(
-        conn, f"{session_select(features(conn))} {where} ORDER BY s.last_ts DESC NULLS LAST LIMIT %(lim)s OFFSET %(off)s", params
+        conn,
+        f"{cte} {session_select(features(conn), extra)} {join} {where} "
+        "ORDER BY s.last_ts DESC NULLS LAST, s.session_id LIMIT %(lim)s OFFSET %(off)s",
+        params,
     ).fetchall()
-    return [to_summary(r) for r in rows]
+    if not q:
+        return [to_summary(r) for r in rows]
+    needle = q.lower()
+    return [
+        {**to_summary(r), "matchCount": n(r["match_count"]),
+         "snippet": make_snippet(r["match_content"], needle) if r["match_content"] is not None else None}
+        for r in rows
+    ]
 
 
 def get_session_summary(conn, session_id: str, scope: Scope) -> dict | None:

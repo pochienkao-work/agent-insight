@@ -147,13 +147,13 @@ const bars = computed(() => fillHours(data.value?.hourly ?? [], localDayKey(now.
       <div class="grid2">
         <div class="card block">
           <h3>最燒的專案（前 5 名）</h3>
-          <ShareList :items="projectItems" empty="今日尚無資料" />
+          <ShareList :items="projectItems" empty="今日尚無資料" wide-name />
         </div>
         <div class="card block" v-if="concept === 'skill'" data-testid="skill-card">
           <h3>SKILL 占比</h3>
           <div class="muted small tip" v-if="data?.skills.basis === 'reads'">依 SKILL.md 被讀取的次數推估（無 token）</div>
           <div class="muted small tip" v-else>依 Claude 的 AI 回應被歸屬到的 SKILL 計算{{ agentFilter === 'all' ? '（占比只含 Claude）' : '' }}</div>
-          <ShareList :items="skillItems" empty="今日尚無資料" />
+          <ShareList :items="skillItems" empty="今日尚無資料" wide-name />
         </div>
         <div class="card block" v-else-if="concept === 'tool'" data-testid="tool-card">
           <h3>工具呼叫（前 10 名）</h3>
@@ -183,7 +183,7 @@ const bars = computed(() => fillHours(data.value?.hourly ?? [], localDayKey(now.
           <tbody>
             <tr v-for="s in data.recentSessions" :key="s.sessionId">
               <td>
-                <router-link :to="{ path: '/outputs', query: { session: s.sessionId } }">{{ s.title ?? '（未命名）' }}</router-link>
+                <router-link :to="{ path: '/conversations', query: { session: s.sessionId } }">{{ s.title ?? '（未命名）' }}</router-link>
               </td>
               <td><SourceTag v-if="s.source" :source="s.source" /></td>
               <td :title="s.displayPath ?? s.folderKey">{{ projectName(s) }}</td>

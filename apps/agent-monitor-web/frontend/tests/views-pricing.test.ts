@@ -1,9 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
 import AdminPricingView from '../src/app/views/AdminPricingView.vue'
-import HistoryView from '../src/app/views/HistoryView.vue'
+import ConversationsView from '../src/app/views/ConversationsView.vue'
 import { fmtCost } from '../src/app/format'
-import { makeRouter, mockFetch, resetSession } from './helpers'
+import { currentUser, sessionChecked } from '../src/app/session'
+import { makeRouter, mockFetch, resetSession, USER } from './helpers'
 
 // 模型單價與保存期限、對話動作時間軸。全為假資料。
 const version = { id: 1, model: 'public-m', inputPerMtok: 2, outputPerMtok: 1, cacheWritePerMtok: 0, cacheReadPerMtok: 0, effectiveFrom: '1970-01-01T00:00:00+00:00' }
@@ -70,17 +71,21 @@ describe('對話動作時間軸', () => {
     const session = { sessionId: 'kid', source: 'antigravity', title: null, projectId: 1, folderKey: 'p', displayPath: null, firstTs: null, lastTs: null, messages: 2, tokens: 0, hasTokens: false, changedFiles: 0, isSubagent: true, agentName: 'research' }
     const call = (name: string, input: string | null) => ({ name, input, filePath: null, skillName: null, actionKind: null })
     mockFetch({
-      'GET /api/data/search': { body: { total: 1, hits: [{ messageId: 1, source: 'antigravity', role: 'assistant', ts: '2026-12-01T00:00:00Z', sessionId: 'kid', sessionTitle: null, projectId: 1, folderKey: 'p', displayPath: null, snippet: 's' }] } },
+      'GET /api/data/sessions': { body: [] },
+      'GET /api/data/sessions/kid/outputs': { body: { session, files: [] } },
       'GET /api/data/sessions/kid': { body: { session, parent: { sessionId: 'main', title: '主要任務', agentName: null }, children: [], messages: [
         { messageId: 1, role: 'user', ts: '2026-12-01T00:00:00Z', model: null, skill: null, command: null, sidechain: true, text: '派工', toolCalls: [] },
         { messageId: 2, role: 'assistant', ts: '2026-12-01T00:00:01Z', model: 'm', skill: null, command: null, sidechain: true, text: '', toolCalls: [call('run_command', 'pytest -q'), call('browser_navigate', null)] }
       ] } }
     })
+    currentUser.value = USER
+    sessionChecked.value = true
     const router = makeRouter()
-    const w = mount(HistoryView, { global: { plugins: [router] } })
+    router.push('/conversations?session=kid')
+    await router.isReady()
+    const w = mount(ConversationsView, { global: { plugins: [router] } })
     await flushPromises()
-    await w.get('[data-testid=hit]').trigger('click')
-    await flushPromises()
+    await w.get('[data-testid=toggle-all]').trigger('click')
     expect(w.findAll('[data-testid=tool-call]').map((x) => x.find('pre').text())).toEqual(['pytest -q', '—'])
     expect(w.get('[data-testid=subagent-info]').text()).toContain('research')
     expect(w.get('[data-testid=parent-link]').text()).toContain('主要任務')

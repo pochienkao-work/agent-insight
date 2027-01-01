@@ -101,3 +101,4 @@ docker compose up -d --build
 | 2026-12-03 | Antigravity 來源、子 Agent 排除、指令顯示規則；`public` 最小寫入例外（需求 `antigravity-source-20261203`） |
 | 2026-12-31 | `public` 只讀規則新增 Ingest Service 例外（規劃中） |
 | 2026-12-31 | Ingest Service 開發版完成（`ingest/`） |
+| 2027-01-01 | 「提問歷史」與「Session 產出」合併為「對話紀錄」（計畫 `session-timeline-20270101`） |

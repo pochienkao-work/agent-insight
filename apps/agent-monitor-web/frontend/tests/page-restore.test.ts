@@ -5,7 +5,7 @@ import { ADMIN, USER, makeRouter, mockFetch, resetSession } from './helpers'
 
 beforeEach(() => resetSession())
 
-async function setup(me: { status: number; body?: unknown }, at = '/history') {
+async function setup(me: { status: number; body?: unknown }, at = '/conversations') {
   const f = mockFetch({ 'GET /api/auth/me': me })
   currentUser.value = USER // 頁面被還原前，記憶體中仍是登出前的登入狀態
   sessionChecked.value = true
@@ -28,14 +28,14 @@ describe('由瀏覽器快取還原頁面（登出後按上一頁）', () => {
     await handler({ persisted: true })
     expect(currentUser.value).toBeNull()
     expect(router.currentRoute.value.name).toBe('login')
-    expect(router.currentRoute.value.query.redirect).toBe('/history')
+    expect(router.currentRoute.value.query.redirect).toBe('/conversations')
   })
 
   it('還原時登入仍有效：更新使用者資料、停留原頁', async () => {
     const { handler, router } = await setup({ status: 200, body: ADMIN })
     await handler({ persisted: true })
     expect(currentUser.value?.account).toBe('admin')
-    expect(router.currentRoute.value.path).toBe('/history')
+    expect(router.currentRoute.value.path).toBe('/conversations')
   })
 
   it('已在登入頁時不再重複導向', async () => {

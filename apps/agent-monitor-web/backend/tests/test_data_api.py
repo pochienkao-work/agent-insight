@@ -255,3 +255,42 @@ def test_search_blank_returns_recent_and_snippets(world):
     assert ts == sorted(ts, reverse=True)
     hit = world.c["alice"].get("/api/data/search", params={"q": "ALPHA"}).json()["hits"][0]  # 不分大小寫
     assert "alpha" in hit["snippet"].lower()
+
+
+# ---- Session 清單的內容搜尋 ----
+
+def sessions_q(c, q, **params):
+    r = c.get("/api/data/sessions", params={"range": "all", "q": q, **params})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_session_search_matches_content_within_scope(world):
+    [hit] = sessions_q(world.c["alice"], "ALPHA")  # 不分大小寫；carol 的 alpha 不可出現
+    assert hit["sessionId"] == SESSION_IDS["alice"] and hit["matchCount"] == 2
+    assert "alpha" in hit["snippet"].lower()
+    assert hit["messages"] == 4 and hit["tokens"] == 4500  # 摘要仍是整個 session，不受命中筆數影響
+    assert sessions_q(world.c["alice"], "祕密") == []  # bob 的內容
+    assert [s["sessionId"] for s in sessions_q(world.c["bob"], "祕密")] == [SESSION_IDS["bob"]]
+    assert sessions_q(world.c["dave"], "alpha") == []
+    assert {s["sessionId"] for s in sessions_q(world.c["admin"], "alpha")} == {SESSION_IDS["alice"], SESSION_IDS["carol"]}
+
+
+def test_session_search_title_only_literal_and_blank(world):
+    a = world.c["admin"]
+    plain = a.get("/api/data/sessions", params={"range": "all"}).json()
+    assert sessions_q(a, "  ") == plain and "matchCount" not in plain[0]
+    for literal in ("%", "_", "\\"):  # 萬用字元視為一般文字
+        assert all(literal in (s["snippet"] or "") + (s["title"] or "") for s in sessions_q(a, literal))
+    import psycopg
+
+    with psycopg.connect(world.app.settings.conninfo(), autocommit=True) as conn:  # web 角色不寫 public，另開測試連線
+        conn.execute("UPDATE public.session SET title = 'zz-title-only' WHERE session_id = %s", (SESSION_IDS["bob"],))
+    [hit] = sessions_q(a, "zz-title")
+    assert hit["sessionId"] == SESSION_IDS["bob"] and hit["matchCount"] == 0 and hit["snippet"] is None
+    assert sessions_q(world.c["alice"], "zz-title") == []
+
+
+def test_session_search_parameter_limits_and_scope(world):
+    assert world.c["admin"].get("/api/data/sessions", params={"q": "x" * 201}).status_code == 422
+    assert world.c["alice"].get("/api/data/sessions", params={"q": "alpha", "user": world.ids["bob"]}).status_code == 403

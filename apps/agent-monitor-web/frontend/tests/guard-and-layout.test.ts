@@ -23,9 +23,9 @@ async function boot(path: string, me: { status: number; body?: unknown }, extra:
 
 describe('路由守衛', () => {
   it('未登入造訪任何頁面都導向登入頁，並記住原頁面', async () => {
-    const { router } = await boot('/history', { status: 401, body: { detail: '請先登入' } })
+    const { router } = await boot('/conversations', { status: 401, body: { detail: '請先登入' } })
     expect(router.currentRoute.value.name).toBe('login')
-    expect(router.currentRoute.value.query.redirect).toBe('/history')
+    expect(router.currentRoute.value.query.redirect).toBe('/conversations')
   })
 
   it('未登入造訪預設首頁不帶 redirect', async () => {
@@ -69,7 +69,7 @@ describe('路由守衛', () => {
 
 describe('safeRedirect', () => {
   it('只接受站內路徑', () => {
-    expect(safeRedirect('/history')).toBe('/history')
+    expect(safeRedirect('/conversations')).toBe('/conversations')
     expect(safeRedirect('/admin/users?x=1')).toBe('/admin/users?x=1')
     for (const bad of ['//evil.com', 'https://evil.com', '/\\evil.com', '', undefined, null, 42, ['/a']]) {
       expect(safeRedirect(bad), String(bad)).toBe('/today')

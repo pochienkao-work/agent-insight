@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { SOURCE_IDS, SOURCE_LABELS, type AgentFilter } from '../../shared/sources'
 import { agentFilter, setAgentFilter } from '../agent-filter'
+import AgentLogo from './AgentLogo.vue'
 
 const options: { key: AgentFilter; label: string }[] = [
   { key: 'all', label: '全部' },
@@ -16,12 +17,12 @@ const options: { key: AgentFilter; label: string }[] = [
       :key="o.key"
       role="tab"
       class="opt"
-      :class="[{ active: agentFilter === o.key }, 'k-' + o.key]"
+      :class="{ active: agentFilter === o.key }"
       :aria-selected="agentFilter === o.key"
       :data-testid="`agent-${o.key}`"
       @click="setAgentFilter(o.key)"
     >
-      <span v-if="o.key !== 'all'" class="dot" aria-hidden="true"></span>{{ o.label }}
+      <AgentLogo v-if="o.key !== 'all'" :source="o.key" />{{ o.label }}
     </button>
   </div>
 </template>
@@ -33,11 +34,4 @@ const options: { key: AgentFilter; label: string }[] = [
 .opt:hover:not(.active) { color: var(--text); background: var(--hover); }
 .opt:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--accent-ring); }
 .opt.active { background: var(--accent); color: #fff; font-weight: 600; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.k-claude-code { --c: var(--src-claude); }
-.k-codex { --c: var(--src-codex); }
-.k-gemini { --c: var(--src-gemini); }
-.k-antigravity { --c: var(--src-antigravity); }
-.k-copilot { --c: var(--src-copilot); }
-.opt.active .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
 </style>

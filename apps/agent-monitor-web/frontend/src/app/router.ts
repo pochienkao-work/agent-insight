@@ -28,8 +28,10 @@ export const routes: RouteRecordRaw[] = [
   { path: '/today', name: 'today', component: () => import('./views/TodayView.vue'), meta: { label: '今日總覽', icon: 'dashboard', section: 'data', agentFilter: true } },
   { path: '/projects', name: 'projects', component: () => import('./views/ProjectsView.vue'), meta: { label: '專案統計', icon: 'folder', section: 'data', agentFilter: true } },
   { path: '/skills', name: 'skills', component: () => import('./views/SkillsView.vue'), meta: { label: 'SKILL 與時段', icon: 'zap', section: 'data', agentFilter: true } },
-  { path: '/history', name: 'history', component: () => import('./views/HistoryView.vue'), meta: { label: '提問歷史', icon: 'history', section: 'data', agentFilter: true } },
-  { path: '/outputs', name: 'outputs', component: () => import('./views/OutputsView.vue'), meta: { label: 'Session 產出', icon: 'file', section: 'data', agentFilter: true } },
+  { path: '/conversations', name: 'conversations', component: () => import('./views/ConversationsView.vue'), meta: { label: '對話紀錄', icon: 'history', section: 'data', agentFilter: true } },
+  // 舊網址（合併前的「提問歷史」「Session 產出」），查詢參數會保留
+  { path: '/history', redirect: '/conversations' },
+  { path: '/outputs', redirect: '/conversations' },
   { path: '/coach', name: 'coach-dashboard', component: () => import('./views/CoachDashboardView.vue'), meta: { label: '協作總覽', icon: 'dashboard', section: 'coach' } },
   { path: '/coach/reports', name: 'coach-reports', component: () => import('./views/CoachReportsView.vue'), meta: { label: '報告', icon: 'file', section: 'coach' } },
   { path: '/coach/skills', name: 'coach-skills', component: () => import('./views/SkillIntelligenceView.vue'), meta: { label: 'Skill 建議', icon: 'zap', section: 'coach' } },

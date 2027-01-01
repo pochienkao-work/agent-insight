@@ -10,7 +10,7 @@
 
 | 對象 | 功能 |
 |------|------|
-| 一般使用者 | 帳號密碼登入、自行變更密碼；查詢 Agent／專案資料（今日總覽、專案統計、SKILL 與時段、提問歷史、Session 產出，**不含設定**）；「我的電腦」顯示所屬電腦名稱與帳號。**只能看到自己對應的（電腦, 帳號）的資料** |
+| 一般使用者 | 帳號密碼登入、自行變更密碼；查詢 Agent／專案資料（今日總覽、專案統計、SKILL 與時段、對話紀錄，**不含設定**）；「我的電腦」顯示所屬電腦名稱與帳號。**只能看到自己對應的（電腦, 帳號）的資料** |
 | 系統管理者 | 內建帳號 `admin`；查詢所有人的資料（可依使用者、電腦縮小）；**全體統計**（所有數據的跨使用者彙總，並依使用者、電腦、電腦與帳號、Agent、模型拆分）；使用者管理（新增、編輯、停用／啟用、刪除、重設密碼）；電腦與帳號對應管理（一人多組，一組只屬一人，不分大小寫） |
 
 主要規則（皆為規格已確認）：`admin` 首次啟動時**一次性複製** AgentMonitor 管理者密碼的雜湊作為初始密碼，之後兩邊各自獨立；AgentMonitor 從未改過密碼時沿用其程式預設密碼（登入後畫面會提示盡快變更）；`admin` 可在 Web 改密碼但不可刪除或停用；忘記密碼由管理者重設；登入失敗不鎖定。
@@ -426,6 +426,14 @@ pnpm typecheck; pnpm test; pnpm build
 
 驗證結果（2026-10-21，詳見 `summary.md`）：後端 pytest 103 項、前端 vitest 89 項、`vue-tsc` 與 `vite build` 通過；真實瀏覽器（Edge）對真實前後端的流程 41 項通過；查詢結果與 AgentMonitor 的 TypeScript 查詢在真實資料上逐欄位比對 0 差異。
 
+## 對話紀錄
+
+`/conversations` 合併原「提問歷史」與「Session 產出」；舊網址 `/history`、`/outputs` 會自動導向，`?session=` 保留。
+
+- 左欄依專案列出 Session；可依時間範圍、專案、Agent 篩選，並搜尋標題、提問與 AI 回應。
+- 右欄依時間順序以「回合」呈現提問、AI 回應與工具呼叫（預設收合），並列出每回合與整個 Session 變更的檔案。
+- **無法完整還原**：中央資料庫不保存工具執行結果與 Agent 思考內容；同一則回應內固定先顯示文字再顯示工具呼叫；變更檔案由工具呼叫推算。
+
 ## API 概覽
 
 所有 API 在 `/api` 下，回應一律 `Cache-Control: no-store`，登入以 HttpOnly cookie 維持。
@@ -434,7 +442,7 @@ pnpm typecheck; pnpm test; pnpm build
 |------|------|------|
 | `GET /health` | 連線池、AgentMonitor 版本與 `web` migration 狀態 | 公開 |
 | `POST /auth/login`、`POST /auth/logout`、`GET /auth/me`、`POST /auth/password` | 登入、登出、目前使用者（含所屬電腦、`defaultPassword`）、自行改密碼 | 登入 |
-| `GET /data/overview`、`/data/stats/{tokens,projects,skills,hourly}`、`/data/sessions`、`/data/search`、`/data/sessions/{id}`（及 `/outputs`） | 資料查詢（範圍由後端依登入者決定） | 登入 |
+| `GET /data/overview`、`/data/stats/{tokens,projects,skills,hourly}`、`/data/sessions`（`q` 搜尋標題與內容）、`/data/search`、`/data/sessions/{id}`（及 `/outputs`） | 資料查詢（範圍由後端依登入者決定） | 登入 |
 | `/admin/users`…、`/admin/machines/{id}`、`/admin/known-machines` | 使用者與對應管理 | 管理者 |
 | `GET /admin/stats/summary` | 全體統計 | 管理者 |
 | `/coach/me｜subjects/{id}/{dashboard,evidence,recommendations,plan,skills/*,trends}`、`/coach/me/reports`、`/coach/reports/{id}[/export]`、`/coach/env` | Agent Coaching：本人或管理員（他人 403／404，皆稽核）；計畫、回饋、Skill 草稿只有本人可改 | 登入 |
@@ -462,6 +470,7 @@ pnpm typecheck; pnpm test; pnpm build
 
 | 版本 | 日期 | 摘要 |
 |------|------|------|
+| 未發布 | 2027-01-01 | 「提問歷史」與「Session 產出」合併為「對話紀錄」；`/data/sessions` 新增 `q`（計畫 `session-timeline-20270101`；無 DB 變更） |
 | 未發布 | 2026-12-31 | 新增 `ingest/` 服務與 compose `ingest` profile（計畫 `agent-insight-20261231`）；`amw_ingest` 只在一次性開發庫套用，正式庫尚未套用 |
 | 未發布 | 2026-12-03 | Antigravity 來源、Agent 詳細動作、單價與保存期限維護（需求 `antigravity-source-20261203`；web migration 013，套用到開發庫 `127.0.0.1:5433`，`5434` 與正式環境尚未套用） |
 | 0.2.0 | 2026-11-02 | 新增 Agent Coaching（計畫 `agent-coach-20261102`，11 步；migration 002～010）。migration 002～010 已套用到開發庫 `127.0.0.1:5434/agent_monitor` |
