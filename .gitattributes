@@ -1,3 +1,20 @@
-* text eol=lf
+# 文字檔由 Git 自動判斷，一律使用 LF
+* text=auto eol=lf
+
+# 二進位檔：不得做換行轉換
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
+*.tar binary
+*.dump binary
+*.db binary
 *.exe binary
 *.dll binary
