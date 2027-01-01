@@ -1,0 +1,5 @@
+# pnpm 11：明確允許需要執行安裝腳本的套件
+allowBuilds:
+  electron: true
+  esbuild: true
+  electron-winstaller: false

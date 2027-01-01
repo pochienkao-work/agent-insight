@@ -1,0 +1,21 @@
+# 相依套件與建置產物
+node_modules/
+out/
+dist/
+release/
+coverage/
+__pycache__/
+
+# 本機設定與機密
+config.json
+.env
+.env.*
+!.env.example
+
+# 紀錄、資料庫備份與本機資料庫
+*.log
+*.dump
+*.tar
+*.db
+*.db-shm
+*.db-wal

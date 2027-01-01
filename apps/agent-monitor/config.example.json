@@ -1,0 +1,19 @@
+{
+  "database": {
+    "host": "127.0.0.1",
+    "port": 5433,
+    "database": "agent_monitor",
+    "user": "cm_app",
+    "password": "change-me",
+    "adminUser": "cm_admin",
+    "adminPassword": "dev-admin-change-me"
+  },
+  "scan": {
+    "intervalMinutes": 10,
+    "projectsDir": "",
+    "codexDir": "",
+    "geminiDir": "",
+    "antigravityDir": "",
+    "copilotDir": ""
+  }
+}
